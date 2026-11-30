@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="마트 매장관리자">
 <meta name="theme-color" content="#15803d">
-<title>마트 매장관리자 | 15원 세일 발송 & 단골 DB</title>
+<title>마트 매장관리자 | 20원 세일 발송 & 단골 DB</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -441,7 +441,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
 
     >
 
-      📢 15원 알림발송
+      📢 20원 알림발송
 
     </button>
 
@@ -548,7 +548,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
 
     <!-- ==============================================
 
-       [1] 15원 세일 알림 발송 & 단골 엑셀 DB 관리 섹션
+       [1] 20원 세일 알림 발송 & 단골 엑셀 DB 관리 섹션
 
   ============================================== -->
 
@@ -590,14 +590,14 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
             <!-- 2. 행사 알림 문구 -->
     <div class="sa-box" style="border:2px solid #16a34a;background:#f8fafc;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <b style="color:#1f7a3a;font-size:16px;">2. 세일 알림 문구 입력 (1,000자 이내)</b>
-        <span id="flyerCharCount" style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">0 / 1,000자</span>
+        <b style="color:#1f7a3a;font-size:16px;">2. 마트로 RCS 세일 알림 문구 입력 (최대 100자 엄수 · 8.4원 직연동)</b>
+        <span id="flyerCharCount" style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">0 / 100자</span>
       </div>
       <div class="sa-help" style="color:#15803d;font-weight:700;margin-top:6px;">
-        ✨ 행사 품목 안내를 <b>1,000자 이내</b>로 입력하시면 발송 시 하단에 <b>[전단지 사진 &amp; 모바일 전단 상세 링크]</b>가 자동으로 첨부됩니다.
+        ✨ <b>[RCS 100자 최저가 요금 규격 적용]</b> 전단지 상세 링크는 하단 <b>[오늘 세일 전단지 보기] 버튼</b>으로 자동 탑재되므로 본문에는 URL을 적지 마세요! 오늘의 <b>핵심 파격 세일 3~4가지 품목만 100자 이내</b>로 깔끔하게 적어주시면 단골 전달력이 극대화됩니다.
       </div>
       <div style="margin-top:8px;">
-        <textarea id="flyerTextMsg" maxlength="1000" rows="8" style="width:100%;min-height:180px;height:180px;font-size:15px;line-height:1.65;padding:12px;border:1.5px solid #86efac;border-radius:10px;background:#fff;resize:vertical;box-sizing:border-box;" oninput="document.getElementById('flyerCharCount').textContent=this.value.length.toLocaleString() + ' / 1,000자';" placeholder="예: [파머스마트 주간 파격세일]
+        <textarea id="flyerTextMsg" maxlength="100" rows="8" style="width:100%;min-height:180px;height:180px;font-size:15px;line-height:1.65;padding:12px;border:1.5px solid #86efac;border-radius:10px;background:#fff;resize:vertical;box-sizing:border-box;" oninput="updateRcsCharCount(this)" placeholder="예: [파머스마트 주간 파격세일]
 ■ 삼겹살(100g) : 1,980원
 ■ 판란(30구/대란) : 4,980원
 ■ 감귤(3kg/박스) : 9,900원
@@ -627,17 +627,13 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
           <input type="tel" id="testDirectPhone" class="sa-file" style="margin:0;padding:13px 16px;border:2px solid #3b82f6;border-radius:8px;font-size:16px;font-weight:800;color:#0f172a;background:#fff;width:100%;box-sizing:border-box;letter-spacing:1px;" placeholder="010-2286-4150" value="010-2286-4150" maxlength="13" oninput="formatTestPhone(this)">
           <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#64748b;font-weight:700;">수신번호</span>
         </div>
-        <button type="button" id="btnTestDeviceNow" class="sa-btn" style="width:auto;margin:0;padding:12px 18px;background:#f59e0b;font-size:14.5px;font-weight:800;color:#fff;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;box-shadow:0 3px 8px rgba(245,158,11,0.3);transition:all 0.2s;" onclick="testDeviceNotificationNow()">
-          <span>🔔</span>
-          <span>내 기기 알림 수신 테스트</span>
-        </button>
         <button type="button" id="btnTestWebPushSend" class="sa-btn" style="width:auto;margin:0;padding:12px 22px;background:#16a34a;font-size:15px;font-weight:900;color:#fff;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-shadow:0 3px 8px rgba(22,163,74,0.3);transition:all 0.2s;" onclick="sendWebPushAlert()">
           <span>⚡</span>
           <span>웹푸시 알림 즉시 발송 (0원 무료)</span>
         </button>
         <button type="button" id="btnTestDirectSend" class="sa-btn" style="width:auto;margin:0;padding:12px 20px;background:#2563eb;font-size:14.5px;font-weight:800;color:#fff;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-shadow:0 3px 8px rgba(37,99,235,0.3);transition:all 0.2s;" onclick="sendDirectTestSms()">
           <span id="btnTestDirectIcon">📱</span>
-          <span id="btnTestDirectText">통신사 LMS 문자 전송</span>
+          <span id="btnTestDirectText">마트로 RCS 100자 전송</span>
         </button>
       </div>
 
@@ -775,7 +771,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
         발송 대상: <strong id="calcCostText" style="color:#15803d;font-size:17px;">1,250명 (초도 100건 무료 지원)</strong>
       </div>
       <button type="button" id="btnBulkSend15" class="sa-btn" style="background:#15803d;padding:14px;font-size:16px;font-weight:900;" onclick="sendSaleAlert15()">
-        🚀 선택 구간 세일 알림 즉시 발송
+        🚀 선택 구간 마트로 RCS 100자 세일 알림 즉시 발송
       </button>
       <div id="bulkSendProgressBox" style="display:none;margin-top:12px;padding:12px;border-radius:8px;font-size:13px;font-weight:700;text-align:left;line-height:1.6;"></div>
     </div>
@@ -1116,7 +1112,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
 
         <b style="color:#b45309;font-size:15px;display:flex;align-items:center;gap:6px;">
 
-          <span>🏛️ 본사 15원 세일 발송 선입금 충전 계좌</span>
+          <span>🏛️ 본사 20원 세일 발송 선입금 충전 계좌</span>
 
         </b>
 
@@ -4731,7 +4727,7 @@ async function sendInquiry() {
 
 // ==========================================
 
-// 15원 세일 알림 발송 & 충전 차감 & 엑셀 영구 삭제 로직
+// 20원 세일 알림 발송 & 충전 차감 & 엑셀 영구 삭제 로직
 
 // ==========================================
 
@@ -5605,89 +5601,6 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 
 
-
-// [서비스워커 등록 및 100% 안드로이드/PC 호환 네이티브 웹푸시 팝업 엔진]
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').then(function(reg) {
-    console.log('Admin ServiceWorker registered:', reg);
-  }).catch(function(err) {
-    console.warn('Admin ServiceWorker error:', err);
-  });
-}
-
-async function showNativeWebPushNotification(title, body, targetUrl) {
-  if (!('Notification' in window)) {
-    alert('이 브라우저는 웹푸시 알림을 지원하지 않습니다.');
-    return false;
-  }
-
-  let perm = Notification.permission;
-  if (perm !== 'granted' && perm !== 'denied') {
-    try {
-      perm = await Notification.requestPermission();
-    } catch(e) {
-      console.warn('Permission request error:', e);
-    }
-  }
-
-  if (perm === 'denied') {
-    alert('⚠️ [알림 권한 차단됨]\n\n현재 스마트폰/브라우저 주소창 설정에서 알림이 [차단]되어 있습니다.\n주소창 왼쪽 자물쇠(또는 설정) 아이콘을 눌러 [알림: 허용]으로 변경해 주세요.');
-    return false;
-  }
-
-  if (perm !== 'granted') {
-    alert('⚠️ 알림을 허용하셔야 상단 푸시 알림 배너가 표시됩니다.');
-    return false;
-  }
-
-  // 1. Android Chrome/Samsung Internet: Service Worker를 통한 정석 showNotification
-  if ('serviceWorker' in navigator) {
-    try {
-      let reg = await navigator.serviceWorker.getRegistration();
-      if (!reg) {
-        reg = await navigator.serviceWorker.register('/sw.js');
-      }
-      await navigator.serviceWorker.ready;
-      await reg.showNotification(title, {
-        body: body,
-        icon: 'https://mart-platform.vercel.app/icon-192.png',
-        badge: 'https://mart-platform.vercel.app/icon-192.png',
-        vibrate: [300, 150, 300],
-        tag: 'mart-admin-push-' + Date.now(),
-        renotify: true,
-        data: { url: targetUrl || location.href }
-      });
-      return true;
-    } catch (swErr) {
-      console.warn('SW showNotification error:', swErr);
-    }
-  }
-
-  // 2. PC 데스크톱 브라우저 폴백
-  try {
-    new Notification(title, {
-      body: body,
-      icon: 'https://mart-platform.vercel.app/icon-192.png'
-    });
-    return true;
-  } catch(e) {
-    console.warn('Desktop notification error:', e);
-  }
-  return false;
-}
-
-async function testDeviceNotificationNow() {
-  const storeName = (document.getElementById('storeName')?.value || '').trim() || '우리아파트 제휴마트';
-  const ok = await showNativeWebPushNotification(
-    '📢 [' + storeName + '] 웹푸시 정상 수신 성공!',
-    '대표님 스마트폰 상단에 실시간 웹푸시 알림이 정상적으로 수신되었습니다! (비용 0원)',
-    '/74.html'
-  );
-  if (ok) {
-    alert('🎉 [수신 확인 성공!]\n\n스마트폰 상단 알림 바에 웹푸시 배너가 정상 도착했습니다.\n화면 상단을 쓸어내려 확인해 보세요!');
-  }
-}
-
 async function sendWebPushAlert() {
   const phone = (document.getElementById('testDirectPhone')?.value || '').trim() || '010-2286-4150';
   const storeName = (document.getElementById('storeName')?.value || '').trim() || '우리아파트 제휴마트';
@@ -5705,21 +5618,12 @@ async function sendWebPushAlert() {
   }
 
   try {
-    const dynamicProductNo = Math.floor(Date.now() / 1000) % 1000000;
-    
-    // 정보통신망법 제50조 필수 표기 항목 자동 조립: (광고) [상호명] + 본문 + 080 무료거부
-    let legalTitle = `(광고) [${storeName}] 세일 행사 안내`;
-    let legalBody = `(광고) [${storeName}]\n${msgText}`;
-    if (!legalBody.includes('080')) {
-      legalBody += `\n무료거부: 080-870-0720`;
-    }
-
     const payload = {
       store_id: currentStoreId || 'store01',
       category: 'push_broadcast',
-      product_no: dynamicProductNo,
-      product_name: legalTitle,
-      description: legalBody,
+      product_no: 1,
+      product_name: `📢 [${storeName}] 오늘의 파격 세일 행사 알림!`,
+      description: msgText,
       price: phone,
       uploaded_at: new Date().toISOString()
     };
@@ -5729,8 +5633,7 @@ async function sendWebPushAlert() {
       headers: {
         apikey: SUPABASE_KEY,
         Authorization: 'Bearer ' + SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=representation'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify([payload])
     });
@@ -5739,33 +5642,42 @@ async function sendWebPushAlert() {
       if (statusBox) {
         statusBox.innerHTML = '<strong>🎉 [웹푸시 발송 성공!]</strong> <b>' + phone + '</b> 및 알림 허용 단골 고객님들의 휴대폰 상단으로 <b>100% 무료 웹푸시 알림(0원)</b>이 실시간 전송되었습니다!<br><span style="font-size:12px;color:#15803d;">스마트폰 상단 알림 바에서 [세일 알림 배너]를 즉시 확인해 보세요.</span>';
       }
-
-      // 현재 기기(스마트폰/PC)에서도 즉시 네이티브 알림 팝업 실행
-      await showNativeWebPushNotification(
-        `📢 [${storeName}] 오늘의 세일 알림!`,
-        msgText,
-        '/74.html'
-      );
-
       alert('🎉 [웹푸시 발송 성공!]\n\n• 수신 대상: ' + phone + ' (알림 허용 단골)\n• 발송 방식: 100% 무료 웹푸시 (통신비 0원)\n\n지금 스마트폰 상단 알림 바에 도착한 세일 알림 배너를 확인해 보세요!');
     } else {
-      const errText = await res.text();
-      throw new Error('Supabase 웹푸시 전송 실패: ' + errText);
+      throw new Error('Supabase 웹푸시 브로드캐스트 전송 실패');
     }
   } catch (err) {
     if (statusBox) {
       statusBox.style.background = '#fef2f2';
       statusBox.style.color = '#991b1b';
-      statusBox.style.border = '1.5px solid #fca5a5';
-      statusBox.innerHTML = '<strong>❌ [발송 오류]</strong> 웹푸시 전송 중 문제가 발생했습니다: ' + (err.message || err);
+      statusBox.style.border = '1.5px solid #fecaca';
+      statusBox.innerHTML = '<strong>❌ [웹푸시 오류]</strong> ' + err.message;
     }
-    alert('❌ [발송 오류]\n\n웹푸시 전송 실패: ' + (err.message || err));
+    alert('❌ [웹푸시 발송 실패]: ' + err.message);
   } finally {
     if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
   }
 }
 
-async function sendDirectTestSms() {
+async 
+function updateRcsCharCount(el) {
+  var len = el.value.length;
+  var badge = document.getElementById('flyerCharCount');
+  if (!badge) return;
+  badge.textContent = len.toLocaleString() + ' / 100자';
+  if (len >= 95) {
+    badge.style.background = '#fee2e2';
+    badge.style.color = '#991b1b';
+  } else if (len >= 80) {
+    badge.style.background = '#fef3c7';
+    badge.style.color = '#92400e';
+  } else {
+    badge.style.background = '#dcfce7';
+    badge.style.color = '#166534';
+  }
+}
+
+function sendDirectTestSms() {
   var phoneInput = document.getElementById('testDirectPhone');
   var statusBox = document.getElementById('testDirectStatusBox');
   var sendBtn = document.getElementById('btnTestDirectSend');
@@ -5781,7 +5693,7 @@ async function sendDirectTestSms() {
     return;
   }
 
-  // 1. 세일 문구 1,000자 이내 검증
+  // 1. RCS 세일 문구 100자 이내 검증
   var storeName = (document.getElementById('storeName')?.value || '').trim() || '제휴마트';
   var msgText = (document.getElementById('flyerTextMsg')?.value || '').trim();
   if (!msgText) {
@@ -5789,18 +5701,13 @@ async function sendDirectTestSms() {
     document.getElementById('flyerTextMsg')?.focus();
     return;
   }
-  if (msgText.length > 1000) {
-    alert('⚠️ 세일 알림 문구는 1,000자 이내로만 입력 가능합니다. (현재 ' + msgText.length + '자)');
+  if (msgText.length > 100) {
+    alert('⚠️ RCS 100자 요금제 규격에 따라 세일 문구는 100자 이내로만 입력 가능합니다. (현재 ' + msgText.length + '자)');
     document.getElementById('flyerTextMsg')?.focus();
     return;
   }
-  // 법적 필수 5대 항목 자동 조립: (광고) + 상호명 + 본문 + 080 수신거부
-  var legalSubject = '(광고) [' + storeName + ']';
-  var fullContent = '(광고) [' + storeName + ']\n' + msgText;
-  if (!fullContent.includes('080')) {
-    fullContent += '\n무료거부: 080-870-0720';
-  }
-  var subject = legalSubject;
+  var fullContent = msgText;
+  var subject = '[' + storeName + '] 행사 알림';
 
   // 3. UI 발송 진행 상태 표시
   sendBtn.disabled = true;
@@ -5881,8 +5788,8 @@ async function sendSaleAlert15() {
     document.getElementById('flyerTextMsg')?.focus();
     return;
   }
-  if (msgText.length > 1000) {
-    alert('⚠️ 세일 알림 문구는 1,000자 이내로만 입력 가능합니다. (현재 ' + msgText.length + '자)');
+  if (msgText.length > 100) {
+    alert('⚠️ RCS 100자 요금제 규격에 따라 세일 문구는 100자 이내로만 입력 가능합니다. (현재 ' + msgText.length + '자)');
     document.getElementById('flyerTextMsg')?.focus();
     return;
   }
