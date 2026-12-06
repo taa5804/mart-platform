@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="마트 매장관리자">
 <meta name="theme-color" content="#15803d">
-<title>마트 매장관리자 | 20원 세일 발송 & 단골 DB</title>
+<title>마트 매장관리자 | 8.4원 세일 발송 (LMS·MMS 동일) & 단골 DB</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -441,7 +441,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
 
     >
 
-      📢 20원 알림발송
+      📢 8.4원 알림발송
 
     </button>
 
@@ -548,7 +548,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
 
     <!-- ==============================================
 
-       [1] 20원 세일 알림 발송 & 단골 엑셀 DB 관리 섹션
+       [1] 8.4원 세일 알림 발송 (LMS·MMS 동일) & 단골 엑셀 DB 관리 섹션
 
   ============================================== -->
 
@@ -567,7 +567,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
       </div>
       <div style="font-size:12.5px;color:#166534;margin-top:8px;line-height:1.5;">
         • 신규 가입 매장에는 <strong>초도 세일 문자 100건이 100% 무료(0원)</strong>로 지원됩니다.<br>
-        • 무료 100건 지원으로 우리 매장 단골 고객의 반응을 먼저 부담 없이 확인해 보세요!
+        • 무료 100건 이후에도 <strong>LMS·MMS 모두 건당 8.4원</strong>으로 부담 없이 발송하실 수 있습니다!
       </div>
     </div>
 
@@ -590,7 +590,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
             <!-- 2. 행사 알림 문구 -->
     <div class="sa-box" style="border:2px solid #16a34a;background:#f8fafc;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <b style="color:#1f7a3a;font-size:16px;">2. 마트로 RCS 세일 알림 문구 입력 (최대 100자 엄수 · 8.4원 직연동)</b>
+        <b style="color:#1f7a3a;font-size:16px;">2. 마트로 RCS 세일 알림 문구 입력 (최대 100자 엄수 · LMS·MMS 모두 8.4원)</b>
         <span id="flyerCharCount" style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">0 / 100자</span>
       </div>
       <div class="sa-help" style="color:#15803d;font-weight:700;margin-top:6px;">
@@ -669,7 +669,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
             <div style="font-size:11px;color:#64748b;margin-top:2px;">• 안심주차 QR 등록자 + 링크 알림 허용 단골</div>
           </div>
           <div style="background:#fff;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;">
-            <div style="font-size:11.5px;color:#c2410c;font-weight:700;">📱 문자(LMS) 발송 대상 (푸시 전환 대기)</div>
+            <div style="font-size:11.5px;color:#c2410c;font-weight:700;">📱 문자(LMS·MMS) 발송 대상 · 건당 8.4원 (푸시 전환 대기)</div>
             <div style="font-size:18px;font-weight:900;color:#9a3412;margin-top:2px;">
               <span id="smsPendingCount">830</span> 명
               <span style="font-size:11.5px;font-weight:normal;color:#ea580c;">(전단지 링크 자동 포함)</span>
@@ -1112,7 +1112,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
 
         <b style="color:#b45309;font-size:15px;display:flex;align-items:center;gap:6px;">
 
-          <span>🏛️ 본사 20원 세일 발송 선입금 충전 계좌</span>
+          <span>🏛️ 본사 8.4원 세일 발송 (LMS·MMS 동일) 선입금 충전 계좌</span>
 
         </b>
 
@@ -1138,7 +1138,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
           <span>📄 전자세금계산서 발행용 사업자등록증 등록</span>
         </b>
         <div class="sa-help" style="color:#475569;margin-top:4px;">
-          15원 문자 충전금(33만/55만/110만) 입금 시 본사에서 국세청 홈택스 전자세금계산서를 끊어드립니다.
+          8.4원 문자(LMS·MMS 동일) 충전금(33만/55만/110만) 입금 시 본사에서 국세청 홈택스 전자세금계산서를 끊어드립니다.
         </div>
         <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input id="storeTaxBizNo" placeholder="사업자등록번호 (000-00-00000)" style="margin:0;">
@@ -4727,7 +4727,7 @@ async function sendInquiry() {
 
 // ==========================================
 
-// 20원 세일 알림 발송 & 충전 차감 & 엑셀 영구 삭제 로직
+// 8.4원 세일 알림 발송 (LMS·MMS 동일) & 충전 차감 & 엑셀 영구 삭제 로직
 
 // ==========================================
 
@@ -5542,10 +5542,10 @@ function updateDateCheckCard(s, e) {
   }
 }
 
-var UNIT_PRICE_VAT = 16.5; // 15원 + 부가세 1.5원 = 16.5원
+var UNIT_PRICE_VAT = 8.4; // LMS·MMS 모두 건당 8.4원
 
 function calcExactWon(amount) {
-  return Math.round(amount * 10) / 10; // 부동소수점 오차 제거, 0.5원 단위까지 정확히 유지
+  return Math.round(amount * 10) / 10; // 부동소수점 오차 제거, 0.1원 단위까지 정확히 유지
 }
 
 function formatWon(amount) {
@@ -5557,12 +5557,12 @@ function updateCostDisplay(subText) {
   var cost = calcExactWon(targetCount * UNIT_PRICE_VAT);
   var costEl = document.getElementById('calcCostText');
   if (costEl) {
-    costEl.innerHTML = formatWon(cost) + '원 <small style="font-size:12px;color:#64748b;font-weight:normal;">(' + targetCount.toLocaleString() + '명 × 16.5원 · 부가세 포함)</small>';
+    costEl.innerHTML = formatWon(cost) + '원 <small style="font-size:12px;color:#64748b;font-weight:normal;">(' + targetCount.toLocaleString() + '명 × 8.4원 · LMS·MMS 동일)</small>';
   }
   var sendBtn = document.getElementById('btnBulkSend15') || document.querySelector('button[onclick="sendSaleAlert15()"]');
   if (sendBtn) {
     if (targetCount <= 0) {
-      sendBtn.innerHTML = '🚀 고객 엑셀 등록 후 세일 알림 즉시 발송 (건당 16.5원 · VAT포함)';
+      sendBtn.innerHTML = '🚀 고객 엑셀 등록 후 세일 알림 즉시 발송 (LMS·MMS 모두 건당 8.4원)';
     } else {
       sendBtn.innerHTML = '🚀 ' + targetCount.toLocaleString() + '명 고객에게 세일 알림 즉시 발송 (' + (subText || '') + ')';
     }
@@ -5798,7 +5798,7 @@ async function sendSaleAlert15() {
   var cost = calcExactWon(selectedList.length * UNIT_PRICE_VAT);
   if (martCash < cost) {
     var shortage = calcExactWon(cost - martCash);
-    alert('⚠️ [보유 캐시 잔액 부족 안내]\n\n• 발송 대상: ' + selectedList.length.toLocaleString() + ' 명 (' + currentRangeStart.toLocaleString() + '번~' + currentRangeEnd.toLocaleString() + '번)\n• 필요 금액: ' + formatWon(cost) + ' 원 (건당 16.5원 · 부가세 포함)\n• 현재 잔액: ' + formatWon(martCash) + ' 원\n• 부족한 금액: ' + formatWon(shortage) + ' 원\n\n[충전 안내]\n최소 충전 단위는 [33만 원 이상(33만 / 55만 / 110만 원, VAT 포함)] 단위입니다.\n상단의 [+ 캐시 충전하기] 버튼을 눌러 계좌 입금 후 발송해 주세요!');
+    alert('⚠️ [보유 캐시 잔액 부족 안내]\n\n• 발송 대상: ' + selectedList.length.toLocaleString() + ' 명 (' + currentRangeStart.toLocaleString() + '번~' + currentRangeEnd.toLocaleString() + '번)\n• 필요 금액: ' + formatWon(cost) + ' 원 (LMS·MMS 모두 건당 8.4원)\n• 현재 잔액: ' + formatWon(martCash) + ' 원\n• 부족한 금액: ' + formatWon(shortage) + ' 원\n\n[충전 안내]\n최소 충전 단위는 [33만 원 이상(33만 / 55만 / 110만 원, VAT 포함)] 단위입니다.\n상단의 [+ 캐시 충전하기] 버튼을 눌러 계좌 입금 후 발송해 주세요!');
     openChargeGuide();
     return;
   }
@@ -5809,7 +5809,7 @@ async function sendSaleAlert15() {
     '• 정렬 기준: ' + sortLabel + '\n' +
     '• 발송 구간: ' + currentRangeStart.toLocaleString() + '번 ~ ' + currentRangeEnd.toLocaleString() + '번\n' +
     '• 발송 대상: ' + selectedList.length.toLocaleString() + ' 명 (010 정상 번호)\n' +
-    '• 예상 차감: ' + formatWon(cost) + ' 원 (건당 16.5원, VAT포함 · 성공 건수만 차감)\n' +
+    '• 예상 차감: ' + formatWon(cost) + ' 원 (LMS·MMS 모두 건당 8.4원 · 성공 건수만 차감)\n' +
     '• 발송 후 예상 잔액: ' + formatWon(martCash - cost) + ' 원\n\n' +
     '지금 즉시 실제 발송을 시작하시겠습니까?'
   )) return;
@@ -5874,10 +5874,10 @@ async function sendSaleAlert15() {
       progressBox.style.background = '#dcfce7';
       progressBox.style.color = '#14532d';
       progressBox.style.border = '1.5px solid #86efac';
-      progressBox.innerHTML = '🎉 <b>실전 발송 완료!</b> 성공: <b>' + successCount.toLocaleString() + '건</b> / 실패: ' + failCount.toLocaleString() + '건<br>실제 차감 금액: ' + formatWon(actualCost) + '원 (건당 16.5원 · VAT포함 / 잔여 캐시: ' + formatWon(martCash) + '원)';
+      progressBox.innerHTML = '🎉 <b>실전 발송 완료!</b> 성공: <b>' + successCount.toLocaleString() + '건</b> / 실패: ' + failCount.toLocaleString() + '건<br>실제 차감 금액: ' + formatWon(actualCost) + '원 (LMS·MMS 모두 건당 8.4원 / 잔여 캐시: ' + formatWon(martCash) + '원)';
     }
 
-    alert('🎉 [세일 알림 실전 발송 완료]\n\n• 발송 성공: ' + successCount.toLocaleString() + ' 명\n• 발송 실패: ' + failCount.toLocaleString() + ' 명\n• 실제 차감 금액: ' + formatWon(actualCost) + ' 원 (건당 16.5원 · VAT포함)\n• 잔여 캐시: ' + formatWon(martCash) + ' 원');
+    alert('🎉 [세일 알림 실전 발송 완료]\n\n• 발송 성공: ' + successCount.toLocaleString() + ' 명\n• 발송 실패: ' + failCount.toLocaleString() + ' 명\n• 실제 차감 금액: ' + formatWon(actualCost) + ' 원 (LMS·MMS 모두 건당 8.4원)\n• 잔여 캐시: ' + formatWon(martCash) + ' 원');
   } catch (err) {
     console.error('Bulk Send Error:', err);
     if (progressBox) {

@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>보험영업인 전용 | 마트 개척 무기 & 월 4만건 평생 5원 수수료 공식 제안서</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0b1329;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: #0f172a;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 상단 액션 바 */
+    .action-bar {
+      max-width: 860px;
+      margin: 16px auto 10px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .badge-bar {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(254, 240, 138, 0.12);
+      border: 1px solid rgba(254, 240, 138, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-act {
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-print {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+    .btn-print:hover { background: #334155; }
+    .btn-live-site {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    .btn-live-site:hover { background: #0369a1; transform: translateY(-1px); }
+    .btn-apply-top {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+    }
+    .btn-apply-top:hover { transform: translateY(-1px); color: #fff; }
+
+    /* 제안서 본문 A4 규격 래퍼 */
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto 50px;
+      background: #ffffff;
+      padding: 40px 38px 46px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 14px;
+    }
+
+    /* 문서 헤더 */
+    .doc-head {
+      border-bottom: 2.5px solid #0e6556;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .doc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #0e6556;
+      background: #e6f4f1;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .doc-title {
+      font-size: 27px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.35;
+      letter-spacing: -0.7px;
+      margin: 0;
+    }
+    .doc-title span.accent { color: #059669; }
+    .doc-title span.gold { color: #d97706; }
+
+    .doc-info {
+      text-align: right;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+      min-width: 170px;
+    }
+    .doc-info strong { color: #0f172a; }
+
+    /* [대표님 핵심 지시 1: 문자로만 받는다는 초특대 안내 배너!] */
+    .sms-only-big-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px solid #f59e0b;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15);
+    }
+    .sobb-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .sobb-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #92400e;
+      margin: 0 0 6px;
+      letter-spacing: -0.5px;
+    }
+    .sobb-desc {
+      font-size: 14px;
+      color: #78350f;
+      line-height: 1.6;
+      margin: 0;
+      word-break: keep-all;
+    }
+    .sobb-phone {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid #b45309;
+      color: #b45309;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* 보험영업인의 현실적인 고통 공감 */
+    .empathy-banner {
+      background: #fff1f2;
+      border-left: 5px solid #e11d48;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .empathy-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #be123c;
+      margin-bottom: 6px;
+    }
+    .empathy-text {
+      font-size: 13.5px;
+      color: #4c0519;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* 마트 공식 플랫폼 실물 검토 배너 */
+    .live-preview-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 16px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .lpb-left h4 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #0369a1;
+    }
+    .lpb-left p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .lpb-btn-main {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lpb-btn-main:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    /* 3대 핵심 혜택 요약 */
+    .benefit-summary {
+      background: linear-gradient(135deg, #064e3b 0%, #0e6556 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25);
+    }
+    .benefit-summary-col { padding: 4px; }
+    .bsc-title { font-size: 12.5px; font-weight: 700; color: #a7f3d0; margin-bottom: 6px; }
+    .bsc-val { font-size: 26px; font-weight: 900; color: #fef08a; letter-spacing: -0.5px; }
+    .bsc-val small { font-size: 14px; color: #ffffff; }
+    .bsc-desc { font-size: 11.5px; color: #e6f4f1; margin-top: 4px; line-height: 1.4; }
+
+    /* 섹션 공통 타이틀 */
+    .sec-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 32px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.4px;
+    }
+    .sec-title .bar {
+      width: 5px;
+      height: 22px;
+      background: #0e6556;
+      border-radius: 2px;
+    }
+    .sec-desc {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+
+    /* [문전박대 0% 완벽 시스템 박스] */
+    .door-open-system {
+      background: #ffffff;
+      border: 2px solid #059669;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.08);
+    }
+    .dos-step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .dos-step-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 16px;
+      position: relative;
+    }
+    .dos-step-tag {
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #059669;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .dos-step-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #064e3b;
+      margin-bottom: 6px;
+    }
+    .dos-step-body {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .dos-step-quote {
+      background: #ffffff;
+      border-left: 3px solid #059669;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #166534;
+      margin-top: 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* 2차 엑셀파일 등록 방법 상세 안내 카드 */
+    .excel-guide-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #0284c7;
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.12);
+    }
+    .egb-header {
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .egb-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .egb-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .egb-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .egb-step-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 20px;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+    .egb-step-row:hover {
+      border-color: #0284c7;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
+    }
+    .egb-step-badge {
+      width: 68px;
+      height: 68px;
+      background: #f0f9ff;
+      border: 2px solid #38bdf8;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .egb-step-badge .num {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0284c7;
+      line-height: 1;
+    }
+    .egb-step-badge .lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0369a1;
+      margin-top: 3px;
+    }
+    .egb-step-content h5 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .egb-step-content p {
+      margin: 0;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.65;
+    }
+    .egb-step-tip {
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #0369a1;
+      margin-top: 8px;
+      border-radius: 0 6px 6px 0;
+      font-weight: 600;
+    }
+
+    /* 대형 식자재마트 기준 대형 시뮬레이션 표 */
+    .calc-table-wrap {
+      background: #ffffff;
+      border: 2px solid #0e6556;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 15px rgba(14, 101, 86, 0.1);
+    }
+    .calc-table-header {
+      background: #0e6556;
+      color: #ffffff;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .calc-table th {
+      background: #f8fafc;
+      padding: 12px 14px;
+      color: #334155;
+      font-weight: 800;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .calc-table td {
+      padding: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #475569;
+    }
+    .calc-table tr.highlight td {
+      background: #f0fdf4;
+      font-weight: 800;
+    }
+    .calc-table tr.super td {
+      background: #fefce8;
+      font-weight: 900;
+    }
+    .calc-table td strong { font-size: 15px; }
+
+    /* 설계사 2대 수익 */
+    .profit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .profit-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      background: #ffffff;
+    }
+    .profit-card.badge-top { border-color: #0e6556; background: #f8fafc; }
+    .profit-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .profit-tag.green { background: #dcfce7; color: #15803d; }
+    .profit-tag.blue { background: #dbeafe; color: #1d4ed8; }
+    .profit-card-title { font-size: 17px; font-weight: 900; color: #0f172a; margin-bottom: 8px; }
+    .profit-card-desc { font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 14px; }
+    .profit-card-desc strong { color: #0e6556; }
+    .profit-calc-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .profit-calc-box b { color: #b45309; font-size: 14.5px; }
+
+    /* [대표님 핵심 지시 2: 문자로만 받는 승인 요청 폼] */
+    .register-form-box {
+      background: linear-gradient(135deg, #0e6556 0%, #064e3b 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 30px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(14, 101, 86, 0.3);
+      border: 2px solid #34d399;
+    }
+    .rfb-head { text-align: center; margin-bottom: 22px; }
+    .rfb-tag {
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .rfb-head h3 { margin: 0 0 8px; font-size: 24px; font-weight: 900; color: #fef08a; }
+    .rfb-head p { margin: 0; font-size: 14px; color: #e6f4f1; line-height: 1.6; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .form-group-full { grid-column: span 2; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #a7f3d0;
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #a7f3d0;
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+    .form-input:focus { border-color: #f59e0b; }
+
+    /* [승인 요청 버튼] */
+    .form-submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.4);
+      transition: all 0.2s ease;
+      letter-spacing: -0.3px;
+    }
+    .form-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(234, 88, 12, 0.5); }
+
+    /* [문자 승인요청 완료 안내 박스] */
+    #appliedNoticeBox {
+      display: none;
+      background: #ffffff;
+      border: 2.5px solid #0e6556;
+      border-radius: 12px;
+      padding: 26px;
+      color: #0f172a;
+      text-align: center;
+      margin-top: 20px;
+    }
+    #appliedNoticeBox h4 {
+      font-size: 21px;
+      font-weight: 900;
+      color: #0e6556;
+      margin: 0 0 10px;
+    }
+    .notice-info-card {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: left;
+      font-size: 13.5px;
+      color: #166534;
+      margin: 14px 0;
+      line-height: 1.8;
+      font-family: monospace;
+    }
+
+    /* 문서 푸터 (계좌번호 전면 삭제) */
+    .doc-foot {
+      border-top: 1.5px solid #e2e8f0;
+      padding-top: 18px;
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+    .doc-foot-info {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .doc-foot-info strong { color: #0f172a; font-size: 13px; }
+
+    /* 인쇄 모드 */
+    @media print {
+      body { background: #ffffff; }
+      .action-bar { display: none !important; }
+      .wrap {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 16px; }
+      .doc-head { flex-direction: column; }
+      .doc-info { text-align: left; }
+      .benefit-summary { grid-template-columns: 1fr; gap: 10px; }
+      .dos-step-grid { grid-template-columns: 1fr; }
+      .egb-step-row { grid-template-columns: 1fr; }
+      .egb-step-badge { width: 50px; height: 50px; }
+      .profit-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group-full { grid-column: span 1; }
+      .live-preview-box { flex-direction: column; align-items: flex-start; }
+      .sobb-title { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 액션 바 -->
+  <div class="action-bar">
+    <div class="badge-bar">
+      💼 2026 전국 보험설계사(FC·FP·GA) 공식 파트너 모집 제안서
+    </div>
+    <div class="action-btns">
+      <button class="btn-act btn-print" onclick="window.print()">
+        🖨️ A4 인쇄 / PDF 저장
+      </button>
+      <a href="https://mart-platform.vercel.app" target="_blank" class="btn-act btn-live-site">
+        🌐 공식 마트 플랫폼 둘러보기
+      </a>
+      <a href="#registerSection" class="btn-act btn-apply-top">
+        📱 문자로 승인 요청하기 〉
+      </a>
+    </div>
+  </div>
+
+  <!-- 제안서 본문 A4 -->
+  <div class="wrap">
+
+    <!-- 1. 문서 헤더 -->
+    <div class="doc-head">
+      <div>
+        <div class="doc-brand">
+          🤝 우리아파트 마트 플랫폼 × 보험영업인 제휴사업본부
+        </div>
+        <h1 class="doc-title">
+          지금 보험 영업이 힘든 이유와<br>
+          <span class="accent">대형 식자재마트 개척</span> 및 <span class="gold">월 4만건 5원 평생연금</span> 제안서
+        </h1>
+      </div>
+      <div class="doc-info">
+        <strong>문서구분:</strong> 2026-WA-PARTNER<br>
+        <strong>수신:</strong> 보험사 FC·FP·GA 지점장 및 설계사님 귀하<br>
+        <strong>발신:</strong> 우리아파트 플랫폼 사업본부<br>
+        <strong>승인직통:</strong> 010-2286-4150 (대표 송해석)
+      </div>
+    </div>
+
+    <!-- [대표님 핵심 지시 1: 문자로만 받는다는 초대형 안내 배너] -->
+    <div class="sms-only-big-banner">
+      <div class="sobb-tag">★ 핵심 운영 원칙 필독 ★</div>
+      <h2 class="sobb-title">⚠️ 파트너 가입 신청은 100% [문자]로만 접수받습니다!</h2>
+      <p class="sobb-desc">
+        유선전화 상담이나 임의 인터넷 등록 불가! 무분별한 코드 남발을 막고 공식 파트너의 5원 평생 수수료 권익을 보호하기 위해,<br>
+        <strong>대표님 직통 휴대폰으로 [승인 요청] 문자를 보내셔야만 본사 심사 후 고유 코드가 정식 발급</strong>됩니다.
+      </p>
+      <div class="sobb-phone">
+        📱 본사 승인 직통 번호: 010-2286-4150 (대표 송해석)
+      </div>
+    </div>
+
+    <!-- 2. 보험영업인의 현실적인 고통 공감 -->
+    <div class="empathy-banner">
+      <div class="empathy-title">
+        📢 "지금 보험 영업, 얼마나 힘드십니까? 설계사님의 잘못이 아닙니다."
+      </div>
+      <p class="empathy-text">
+        DB 단가는 건당 10만~15만 원까지 치솟았는데 그마저도 중복·가짜 DB가 태반입니다. 지인 영업은 이미 진작에 다 바닥났고, 개척(돌방)을 나가면 문전박대당하며 잡상인 취급을 받습니다. 매월 마감 때마다 피가 마르는 수당과 환수금 압박에 시달리고 계시지 않습니까? 이제 "보험 하세요"라는 낡은 방식을 버리고, <strong>마트 사장님이 먼저 문을 열어주고 커피를 타주는 새로운 무기</strong>를 잡으셔야 합니다.
+      </p>
+    </div>
+
+    <!-- 3. 마트 공식 플랫폼 실물 검토 단일 직통 링크 -->
+    <div class="live-preview-box">
+      <div class="lpb-left">
+        <h4>🔍 서비스 실물 직접 확인 & 검토하기</h4>
+        <p>설계사님이 사장님께 제안하게 될 우리아파트 마트 플랫폼 공식 메인 홈페이지를 둘러보십시오.</p>
+      </div>
+      <div>
+        <a href="https://mart-platform.vercel.app" target="_blank" class="lpb-btn-main">
+          🏠 우리아파트 마트 플랫폼 공식 메인 둘러보기 ➔
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. 핵심 3대 혜택 요약 -->
+    <div class="benefit-summary">
+      <div class="benefit-summary-col">
+        <div class="bsc-title">대형마트 1곳만 잡아도</div>
+        <div class="bsc-val">월 20<small>만 원~</small></div>
+        <div class="bsc-desc">월 4만 건 발송 시 건당 5원 칼정산</div>
+      </div>
+      <div class="benefit-summary-col" style="border-left:1px solid rgba(255,255,255,0.2); border-right:1px solid rgba(255,255,255,0.2)">
+        <div class="bsc-title">설계사 부담금 / 실적 압박</div>
+        <div class="bsc-val">전액 0<small>원 / 0%</small></div>
+        <div class="bsc-desc">가입비 0원, 본업 병행 100% 자율 부업</div>
+      </div>
+      <div class="benefit-summary-col">
+        <div class="bsc-title">본업 보험 계약 독점</div>
+        <div class="bsc-val">식자재마트<small> 화재·단체</small></div>
+        <div class="bsc-desc">문자비 아껴준 은인으로 보험 계약 직결</div>
+      </div>
+    </div>
+
+    <!-- 5. 문전박대 0% 3단계 개척 시스템 -->
+    <div class="sec-title">
+      <div class="bar"></div>
+      1. 문전박대 0%! 사장님이 먼저 문을 열어주는 3단계 개척 시스템
+    </div>
+    <div class="sec-desc">
+      보험 이야기를 단 한마디도 꺼내지 않고, 마트 사장님이 가장 절실해하는 '문자비 절감'과 '1,000건 무료 쿠폰'을 들고 들어가는 과학적인 3단계 현장 돌파법입니다.
+    </div>
+
+    <div class="door-open-system">
+      <div style="font-size:15px; font-weight:900; color:#064e3b; margin-bottom:4px">
+        🚀 현장에서 그대로 실행되는 [문전박대 0% 3단계 프로세스]
+      </div>
+      <div style="font-size:12.5px; color:#475569">
+        설계사님은 아래 3단계 순서대로 말하고 보여주기만 하면 됩니다.
+      </div>
+
+      <div class="dos-step-grid">
+        <div class="dos-step-card">
+          <span class="dos-step-tag">1단계: 경계심 100% 해제 (선물)</span>
+          <div class="dos-step-title">보험 얘기 일체 NO! 혜택만 제시</div>
+          <div class="dos-step-body">
+            마트에 들어가서 잡상인 취급당하지 않는 유일한 방법은 '사장님께 돈이 되는 혜택'을 먼저 건네는 것입니다.
+          </div>
+          <div class="dos-step-quote">
+            "사장님, 저 보험 팔러 온 게 아니고요! 매주 나가는 38원짜리 문자비 78% 깎아드리고, 본사에서 지원하는 1,000건 무료 체험권(38,000원 상당) 드리러 왔습니다."
+          </div>
+        </div>
+
+        <div class="dos-step-card">
+          <span class="dos-step-tag">2단계: 10초 눈앞 시연 (확신)</span>
+          <div class="dos-step-title">스마트폰으로 모바일 전단지 시연</div>
+          <div class="dos-step-body">
+            마트 고객도 앱 설치 NO! <strong>100% 문자 링크</strong>로 받으며, 1초 만에 스마트폰 화면 가득 고화질 컬러 사진 전단지가 펼쳐지는 화면을 보여줍니다.
+          </div>
+          <div class="dos-step-quote">
+            "스미싱 의심 링크 대신, 누르면 바로 사장님 매장 특가 사진과 장바구니 주문까지 1초 만에 뜹니다. LMS·MMS 모두 문자 1건당 8.4원입니다!"
+          </div>
+        </div>
+
+        <div class="dos-step-card">
+          <span class="dos-step-tag">3단계: 즉시 체결 & 엑셀 확보 (등록)</span>
+          <div class="dos-step-title">현장에서 사장님 폰번호·DB 확보</div>
+          <div class="dos-step-body">
+            사장님이 "어떻게 신청하냐"고 물으면, 승인된 내 방에서 10초 만에 상호명과 엑셀 파일을 넣어드리면 끝납니다.
+          </div>
+          <div class="dos-step-quote">
+            "사장님 번호랑 포스 엑셀만 여기에 쏙 넣으시면 이번 주말 세일 때 바로 1,000건 공짜로 쏴보실 수 있습니다!"
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 2차 엑셀파일 등록 방법 상세 안내 -->
+    <div class="sec-title">
+      <div class="bar"></div>
+      2. 2차 엑셀파일 등록 방법 상세 안내 (컴퓨터 몰라도 스마트폰 10초 완료!)
+    </div>
+    <div class="sec-desc">
+      설계사님이 엑셀을 직접 편집하거나 숫자를 정리할 필요가 **단 1%도 없습니다.** 사장님 포스기에서 카톡으로 파일만 받아서 내 방에 쏙 넣으면 시스템이 010 번호를 알아서 1초 만에 걸러냅니다.
+    </div>
+
+    <div class="excel-guide-box">
+      <div class="egb-header">
+        <span class="egb-badge">📁 초간단 현장 등록 3단계 가이드</span>
+        <h4 class="egb-title">설계사 스마트폰 하나로 끝내는 엑셀 등록 실전 순서</h4>
+      </div>
+
+      <div class="egb-steps">
+        <!-- 1단계 -->
+        <div class="egb-step-row">
+          <div class="egb-step-badge">
+            <span class="num">01</span>
+            <span class="lbl">포스 엑셀</span>
+          </div>
+          <div class="egb-step-content">
+            <h5>사장님 포스기(POS)에서 엑셀 파일 카톡으로 받기</h5>
+            <p>
+              마트 카운터 사장님께 <strong>"사장님, 포스기 회원 관리에서 엑셀 파일 하나만 제 카톡으로 쏴주세요"</strong>라고 말씀하십시오. 마트 사장님들은 세일 문자 보낼 때 매주 하시는 일이라 10초 만에 바로 설계사님 카카오톡으로 파일을 전송해 줍니다.
+            </p>
+            <div class="egb-step-tip">
+              💡 팁: 포스기에서 뽑은 파일(.xlsx, .xls, .csv, .txt) 어떤 형식이든 상관없이 그대로 받으시면 됩니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 2단계 -->
+        <div class="egb-step-row">
+          <div class="egb-step-badge">
+            <span class="num">02</span>
+            <span class="lbl">내 방 입장</span>
+          </div>
+          <div class="egb-step-content">
+            <h5>대표님 승인 후 발급된 코드로 [내 전용 방] 열고 엑셀 쏙 넣기</h5>
+            <p>
+              스마트폰으로 마트 플랫폼 접속 후 상단에 <strong>[ 🔑 승인된 내 영업코드 ]</strong>를 치고 [내 방 입장]을 누릅니다. 마트 상호명과 사장님 번호를 적고, 화면 중앙의 커다란 <strong>[📁 엑셀 파일 저장란]</strong>을 손가락으로 터치하여 카톡으로 받은 엑셀 파일을 선택합니다.
+            </p>
+            <div class="egb-step-tip">
+              💡 팁: 컴퓨터가 없어도 스마트폰 터치 한 번으로 카톡 다운로드 폴더에서 엑셀 파일이 바로 등록됩니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3단계 -->
+        <div class="egb-step-row">
+          <div class="egb-step-badge">
+            <span class="num">03</span>
+            <span class="lbl">자동 정산</span>
+          </div>
+          <div class="egb-step-content">
+            <h5>AI가 010 번호 자동 정제 & 이번 주말 즉시 발송 + 건당 5원 가동!</h5>
+            <p>
+              이름이나 주소가 섞여 있어도, 우리 AI 시스템이 <strong>010 정상 휴대폰 번호만 1초 만에 싹 추출하여 중복 없이 깨끗하게 등록</strong>합니다. 사장님께 즉시 [1,000건 무료 발송 대기 완료] 안내가 뜨며, 이때부터 마트가 문자를 쏠 때마다 <strong>건당 5원씩 설계사님 내 방에 실시간 자동 누적</strong>됩니다!
+            </p>
+            <div class="egb-step-tip">
+              💡 팁: 등록 즉시 내 방 화면에 마트 이름과 적립 수수료가 실시간으로 나타나 투명하게 확인하실 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 대형 식자재마트 기준 대형 시뮬레이션 표 -->
+    <div class="sec-title">
+      <div class="bar"></div>
+      3. 중대형 식자재마트 기준 평생 수수료 시뮬레이션
+    </div>
+    <div class="sec-desc">
+      동네 중형 마트 및 대형 식자재마트는 주말 세일, 장날 세일 등으로 **월 4만 건 이상** 문자를 발송합니다. 마트 딱 몇 곳만 잡아두어도 설계사님의 평생 고정 연금이 만들어집니다.
+    </div>
+
+    <div class="calc-table-wrap">
+      <div class="calc-table-header">
+        <span>📊 마트 규모별 월 발송량 및 설계사 평생 수수료 (건당 5원 칼정산)</span>
+        <span style="font-size:12px; color:#fef08a">매월 15일 / 말일 자동 입금</span>
+      </div>
+      <table class="calc-table">
+        <thead>
+          <tr>
+            <th>유치 마트 구분</th>
+            <th>마트 수량</th>
+            <th>마트당 월 발송량</th>
+            <th>월 총 발송 건수</th>
+            <th>건당 수당</th>
+            <th>매월 설계사 평생 수당</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>중대형 마트</td>
+            <td><strong>1 곳</strong></td>
+            <td>월 40,000건</td>
+            <td>40,000건</td>
+            <td>5원</td>
+            <td><strong style="color:#0f172a">200,000원</strong></td>
+          </tr>
+          <tr>
+            <td>중대형 마트</td>
+            <td><strong>3 곳</strong></td>
+            <td>월 40,000건</td>
+            <td>120,000건</td>
+            <td>5원</td>
+            <td><strong style="color:#0e6556">600,000원</strong></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>식자재마트 (기본 목표)</strong></td>
+            <td><strong>5 곳</strong></td>
+            <td>월 40,000건</td>
+            <td>200,000건</td>
+            <td>5원</td>
+            <td><strong style="color:#059669; font-size:16px">1,000,000원 / 월 (평생 연금!)</strong></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>대형 식자재마트</strong></td>
+            <td><strong>10 곳</strong></td>
+            <td>월 40,000건</td>
+            <td>400,000건</td>
+            <td>5원</td>
+            <td><strong style="color:#b45309; font-size:16.5px">2,000,000원 / 월 (월급 수준)</strong></td>
+          </tr>
+          <tr class="super">
+            <td><strong>GA 지점 / 전업 파트너</strong></td>
+            <td><strong>20 곳</strong></td>
+            <td>월 40,000건</td>
+            <td>800,000건</td>
+            <td>5원</td>
+            <td><strong style="color:#dc2626; font-size:18px">4,000,000원 / 월 (평생 연금!)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 8. 설계사 더블 수익 모델 -->
+    <div class="sec-title">
+      <div class="bar"></div>
+      4. 5원 수수료는 기본, 본업인 보험 계약까지 싹쓸이!
+    </div>
+
+    <div class="profit-grid">
+      <div class="profit-card badge-top">
+        <span class="profit-tag green">수익 ① (평생 연금 수수료)</span>
+        <div class="profit-card-title">숨만 쉬어도 들어오는 5원 파이프라인</div>
+        <div class="profit-card-desc">
+          설계사님이 한 번 등록해 둔 마트가 금/토/일 세일 문자를 쏠 때마다 <strong>건당 5원씩 설계사님 지정 계좌로 자동 입금</strong>됩니다. 내가 아파서 쉬거나 휴가를 가도 통장에 돈이 꽂힙니다.
+        </div>
+        <div class="profit-calc-box">
+          • 식자재마트 5곳만 관리해도 ➔ <b>매월 100만 원 평생 연금</b><br>
+          • 10곳 유치 시 ➔ <b>매월 200만 원 (직장인 월급 수준)</b>
+        </div>
+      </div>
+
+      <div class="profit-card">
+        <span class="profit-tag blue">수익 ② (본업 보험 대박)</span>
+        <div class="profit-card-title">식자재마트 화재·단체보험 독점</div>
+        <div class="profit-card-desc">
+          매달 수백만 원의 문자비를 아껴준 설계사님에게 마트 사장님은 무한한 신뢰를 보냅니다. 마트의 <strong>화재보험, 영업배상책임보험, 직원 단체보험</strong>은 자연스럽게 설계사님의 몫이 됩니다.
+        </div>
+        <div class="profit-calc-box">
+          • 식자재마트 대형 화재보험 수수료 수백만 원 체결<br>
+          • 마트 사장님 종신·연금·CEO 플랜 독점 계약<br>
+          • 단골 고객 차량 안심주차 QR 접점으로 자동차·운전자보험 확장
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. [대표님 핵심 지시 1 & 2: 문자로만 받는 승인 요청 폼] -->
+    <div class="register-form-box" id="registerSection">
+      <div class="rfb-head">
+        <span class="rfb-tag">📱 가입비 0원 · 앱설치 없음 · 100% 문자 접수</span>
+        <h3>우리아파트 마트 파트너 [승인 신청 안내]</h3>
+        <p>
+          본 제안서를 확인하시고 파트너 참여를 원하시는 팀장님께서는,<br>
+          휴대폰 문자창에서 <strong>아래 4가지 프로필을 작성하여 전송</strong>해 주시면 즉시 승인 및 고유 코드가 발급됩니다.
+        </p>
+      </div>
+
+      <!-- [문자로 보낼 내용] -->
+      <div style="background:#ffffff; border-radius:12px; padding:22px 24px; color:#0f172a; margin-top:18px; box-shadow:0 4px 16px rgba(0,0,0,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:16px; font-weight:900; color:#0e6556;">
+            📩 [문자로 보낼 내용] (10초 작성)
+          </div>
+          <span style="font-size:13px; background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:6px; font-weight:800; border:1px solid #fde68a;">
+            수신처: 010-2286-4150 (송해석 대표 직통)
+          </span>
+        </div>
+
+        <div style="background:#f8fafc; border:1.5px dashed #0e6556; border-radius:8px; padding:16px 20px; font-family:monospace; font-size:15px; line-height:2.0; color:#1e293b; margin-bottom:14px;">
+          <strong style="color:#0e6556; font-size:16px;">[우리아파트 파트너 신청]</strong><br>
+          1. <strong>성함:</strong> 홍길동<br>
+          2. <strong>연락처:</strong> 010-1234-5678<br>
+          3. <strong>활동지역:</strong> 광주 광산구 (또는 서울 강남구 등 시/군/구)<br>
+          4. <strong>경력/소속:</strong> 5년차 / 삼성화재 (또는 GA대리점)
+        </div>
+
+        <div style="font-size:14px; color:#475569; line-height:1.7; text-align:center; background:#f1f5f9; padding:12px 16px; border-radius:8px;">
+          👉 지금 보고 계신 문자창에서 위 <strong>4가지만 적어 010-2286-4150 (송해석 대표)</strong>으로 [답장 전송]해 주시면 됩니다.<br>
+          (대표님 확인 즉시 <strong>[고유 파트너 코드 및 활동 전용룸 안내]</strong>가 문자로 회신됩니다)
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. 문서 푸터 (계좌번호 전면 삭제) -->
+    <div class="doc-foot">
+      <div class="doc-foot-info">
+        <div>
+          🏢 <strong>우리아파트 마트 플랫폼 본사</strong> | 대표 송해석
+        </div>
+        <div>
+          📱 <strong>승인 및 제휴 직통:</strong> 010-2286-4150 (대표 송해석)
+        </div>
+      </div>
+      <div style="font-size:11px; color:#94a3b8; line-height:1.5">
+        ⚖️ <b>BM 특허 및 저작권 법적 보호:</b> 본 우리아파트 마트 플랫폼은 독자적인 비즈니스 모델(BM) 특허 및 저작권법의 보호를 받습니다.<br>
+        상호명: 에너젠51 | 대표자: 장수용 | 사업장주소: 광주 광산구 하남산단8번로 176 (도천동) 2층 | 사업자등록번호: 410-27-88141
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // [대표님 지시: 잡다한 윈도우 창 없이 1초 만에 대표님께 접수 완료]
+    function requestApprovalViaSms() {
+      const name = document.getElementById('apName').value.trim();
+      const phone = document.getElementById('apPhone').value.trim();
+      const region = document.getElementById('apRegion').value.trim();
+      const exp = document.getElementById('apExp').value.trim();
+      const company = (document.getElementById('apCompany') ? document.getElementById('apCompany').value.trim() : '') || '보험/GA 영업';
+
+      if (!name || !phone) {
+        alert('성함과 휴대폰 번호를 입력해 주세요!');
+        return;
+      }
+
+      const codeCandidate = phone.replace(/[^0-9]/g, '').slice(-4) || '5678';
+      const nowStr = new Date().toLocaleString();
+
+      // 로컬 스토리지 및 관리자 결재함에 신청건 저장
+      try {
+        let list = JSON.parse(localStorage.getItem('pendingPartners') || '[]');
+        list.unshift({
+          id: Date.now(),
+          name: name,
+          phone: phone,
+          region: region,
+          exp: exp,
+          company: company,
+          code: codeCandidate,
+          date: nowStr,
+          status: '승인대기'
+        });
+        localStorage.setItem('pendingPartners', JSON.stringify(list));
+      } catch (e) {}
+
+      // 서버 API로 대표님 알림 접수 전송 시도
+      try {
+        fetch('/api/partner-apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, region, exp, company, code: codeCandidate })
+        }).catch(function(){});
+      } catch(e) {}
+
+      // 복잡한 윈도우 문자 프로그램 실행 없이, 화면에 깔끔한 접수 완료 안내 카드 즉시 표시!
+      document.getElementById('partnerApplyForm').style.display = 'none';
+      const summaryDiv = document.getElementById('appliedSummary');
+      summaryDiv.innerHTML = `
+        <div style="background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:18px; margin-bottom:14px; text-align:left;">
+          <div style="font-size:16px; font-weight:900; color:#065f46; margin-bottom:8px">
+            ✅ [대표님 직통 승인 요청 접수 완료!]
+          </div>
+          <div style="font-size:13.5px; color:#1e293b; line-height:1.8">
+            • <strong>신청 파트너:</strong> ${name} 님 (${phone})<br>
+            • <strong>활동 지역 / 경력:</strong> ${region} / ${exp} (${company})<br>
+            • <strong>발급 예정 영업코드:</strong> <span style="background:#0e6556; color:#fff; padding:2px 8px; border-radius:4px; font-weight:900">${codeCandidate}</span><br>
+            • <strong>수신처:</strong> 본사 송해석 대표님 직통 (010-2286-4150)<br>
+            • <strong>접수일시:</strong> ${nowStr}
+          </div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:14px; font-size:13px; color:#475569; line-height:1.6; text-align:left;">
+          📢 <strong>승인 절차 안내:</strong><br>
+          신청 정보가 본사 <strong>송해석 대표님(010-2286-4150)</strong>께 즉시 전달되었습니다.<br>
+          본사 승인 심사 완료 즉시 입력하신 휴대폰으로 <strong>[고유 영업코드 및 전용 방 링크]</strong>가 문자로 자동 발송됩니다.
+        </div>
+      `;
+      document.getElementById('appliedNoticeBox').style.display = 'block';
+      document.getElementById('appliedNoticeBox').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

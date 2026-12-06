@@ -259,7 +259,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
       onclick="showMenu('send15',this)"
       style="background:#b45309;color:#fff;"
     >
-      📢 15원 알림발송
+      📢 8.4원 알림발송
     </button>
 
     <button
@@ -328,7 +328,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
   </div>
 
     <!-- ==============================================
-       [1] 15원 세일 알림 발송 & 단골 엑셀 DB 관리 섹션
+       [1] 8.4원 세일 알림 발송 (LMS·MMS 동일) & 단골 엑셀 DB 관리 섹션
   ============================================== -->
   <div id="send15" class="sa-section active">
     <!-- 캐시 잔액 및 충전 안내 -->
@@ -343,7 +343,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
         </button>
       </div>
       <div style="font-size:12.5px;color:#92400e;margin-top:8px;line-height:1.5;">
-        • 1건 발송 시 건당 딱 <strong>15원</strong>만 실시간 차감됩니다. (통신비 0원)<br>
+        • 1건 발송 시 <strong>LMS·MMS 모두 건당 딱 8.4원</strong>만 실시간 차감됩니다. (웹푸시 0원)<br>
         • <strong>최소 충전 단위: 30만 원 이상부터 충전 가능</strong> (30만 / 50만 / 100만 원)
       </div>
     </div>
@@ -356,116 +356,28 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
       <img id="flyerPreviewImg" class="sa-preview" style="display:none;" alt="전단지 미리보기">
     </div>
 
-            <!-- 2. 행사 알림 문구 -->
-    <div class="sa-box" style="border:2px solid #16a34a;background:#f8fafc;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <b style="color:#1f7a3a;font-size:16px;">2. 세일 알림 문구 입력 (1,000자 이내)</b>
-        <span id="flyerCharCount" style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">0 / 1,000자</span>
-      </div>
-      <div class="sa-help" style="color:#15803d;font-weight:700;margin-top:6px;">
-        ✨ 행사 품목 안내를 <b>1,000자 이내</b>로 입력하시면 발송 시 하단에 <b>[전단지 사진 &amp; 온라인 매장 상세보기 링크]</b>가 자동 포함되어 <b>건당 15원</b>으로 발송됩니다.
-      </div>
-      <textarea id="flyerTextMsg" maxlength="1000" rows="16" style="min-height:340px;height:340px;font-size:15px;line-height:1.65;padding:14px;border:1.5px solid #86efac;border-radius:10px;background:#fff;resize:vertical;" oninput="document.getElementById('flyerCharCount').textContent=this.value.length.toLocaleString() + ' / 1,000자'" placeholder="예: [에너젠마트 주말 파격 대세일 안내]
-
-★ 정육/축산 코너 초특가 ★
-1. 한돈 암퇘지 생삼겹살 (100g) 1,290원
-2. 신선 영양란 특란 1판(30구) 4,980원 (선착순 100판)
-
-★ 청과/야채 코너 산지직송 ★
-3. 고랭지 꿀수박 1통 12,900원
-4. 햇양파 1망 2,980원 / 대파 1단 1,500원
-
-★ 공산품/생필품 파격할인 ★
-5. 신라면 5개입 1묶음 3,980원
-6. 크리넥스 3겹 화장지 30롤 13,900원
-
-(이곳에 1,000자 이내로 행사 품목 문구를 입력하시거나 붙여넣으세요!)"></textarea>
-      <div id="autoAttachUrlBox" style="margin-top:8px;padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:12.5px;color:#1e40af;font-weight:700;">
-        🔗 발송 시 하단 자동 첨부 URL (전단지 파일 미선택 시 마트 플랫폼 직통 연결):<br>
-        <span id="autoAttachUrlText" style="color:#1d4ed8;text-decoration:underline;word-break:break-all;">https://mart-platform.vercel.app/mart-store.html?store=store01</span>
-      </div>
+    <!-- 2. 행사 알림 문구 -->
+    <div class="sa-box">
+      <b style="color:#1f7a3a;">2. 세일 알림 문구 입력</b>
+      <textarea id="flyerTextMsg" placeholder="예: [에너젠마트 주말 파격 세일]
+1. 암퇘지 생삼겹살 100g 1,290원!
+2. 신선 계란 1판 4,980원 선착순!"></textarea>
     </div>
 
-    <!-- 3. 발송 대상 고객 엑셀 DB 올리기 & 순번 구간 지정 발송 기능 -->
+    <!-- 3. 발송 대상 고객 엑셀 DB 올리기 & 엑셀 파일 즉시 영구 파기/삭제 기능 -->
     <div class="sa-box" style="border:2px solid #1f7a3a;">
-      <b style="color:#1f7a3a;font-size:16px;">3. 발송 대상 고객 엑셀 DB 등록 &amp; 순번 구간 지정 발송</b>
-      <div class="sa-help">포스(POS)에서 다운받은 단골 고객 엑셀 파일(.xlsx, .csv)을 등록합니다. (1만 명 이상 대용량 DB 완벽 지원)</div>
+      <b style="color:#1f7a3a;">3. 발송 대상 고객 엑셀 DB 등록</b>
+      <div class="sa-help">포스(POS)에서 다운받은 단골 고객 엑셀 파일(.xlsx, .csv)을 등록합니다. (010 번호 자동 추출)</div>
       
       <input type="file" id="customerExcelFile" accept=".xlsx, .xls, .csv, .txt" class="sa-file" onchange="handleCustomerExcel(this)">
       
       <!-- 추출 결과 및 인원 표시 바 -->
-      <div style="margin-top:12px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div style="margin-top:12px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <span style="font-weight:800;color:#166534;font-size:15px;" id="excelCountText">📊 등록된 전체 고객: 10,000 명</span>
-          <div style="font-size:12px;color:#64748b;" id="excelFileNameText">단골고객_포스DB_전체1만명.xlsx (010 정상 번호 필터링 완료)</div>
+          <span style="font-weight:800;color:#166534;" id="excelCountText">📊 등록된 발송 대상: 1,000 명</span>
+          <div style="font-size:12px;color:#64748b;" id="excelFileNameText">단골고객_포스DB.xlsx (010 정상 번호 필터링 완료)</div>
         </div>
-        <span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:800;">건당 15원</span>
-      </div>
-
-      <!-- [특급 기능] 순번 구간 지정 발송 & 기준일자(방문일/등록일) 실시간 팩트체크 -->
-      <div style="margin-top:14px;padding:15px;background:#fff;border:2px solid #16a34a;border-radius:12px;box-shadow:0 4px 12px rgba(22,163,74,0.08);">
-        
-        <!-- 원터치 정렬 큰 버튼 2개 -->
-        <div style="margin-bottom:14px;">
-          <b style="color:#15803d;font-size:15px;display:block;margin-bottom:8px;">📅 마트 사장님 원터치 순번 정렬 버튼:</b>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" id="btnSortVisit" class="sa-btn" style="margin:0;padding:12px 8px;background:#15803d;color:#fff;font-size:14px;border:2px solid #166534;border-radius:8px;" onclick="setSortMode('visit')">
-              ⚡ 최근 방문일자순 정렬
-            </button>
-            <button type="button" id="btnSortReg" class="sa-btn" style="margin:0;padding:12px 8px;background:#f8fafc;color:#334155;font-size:14px;border:1.5px solid #cbd5e1;border-radius:8px;" onclick="setSortMode('reg')">
-              📋 가입 등록일자순 정렬
-            </button>
-          </div>
-          <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-            <button type="button" style="border:0;background:none;color:#dc2626;font-size:12px;font-weight:bold;cursor:pointer;text-decoration:underline;" onclick="setSortMode('dormant')">
-              🔄 장기 미방문(이탈 단골) 고객순으로 뒤집기
-            </button>
-          </div>
-        </div>
-
-        <!-- 구간 입력창 -->
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-          <b style="color:#0f172a;font-size:14.5px;">🎯 발송 구간 입력 (1만 명 중 자유 선택)</b>
-          <div style="font-size:12px;color:#475569;">
-            <label style="cursor:pointer;margin-right:10px;"><input type="radio" name="sendRangeType" value="all" onchange="toggleSendRange(this.value)"> 전체 발송</label>
-            <label style="cursor:pointer;font-weight:bold;color:#16a34a;"><input type="radio" name="sendRangeType" value="range" checked onchange="toggleSendRange(this.value)"> 📌 순번 지정</label>
-          </div>
-        </div>
-        
-        <div id="rangeInputBox" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;">
-          <span style="font-size:14px;font-weight:bold;color:#1e293b;">시작 순번:</span>
-          <input type="number" id="rangeStart" value="1" min="1" max="10000" style="width:90px;height:40px;padding:6px;border:2px solid #16a34a;border-radius:6px;font-weight:bold;font-size:15px;text-align:center;" oninput="updateRangeTargetCount()">
-          <span style="font-size:14px;font-weight:bold;color:#1e293b;">번 부터 &nbsp;~&nbsp; 종료 순번:</span>
-          <input type="number" id="rangeEnd" value="3000" min="1" max="10000" style="width:95px;height:40px;padding:6px;border:2px solid #16a34a;border-radius:6px;font-weight:bold;font-size:15px;text-align:center;" oninput="updateRangeTargetCount()">
-          <span style="font-size:14px;font-weight:bold;color:#1e293b;">번 까지</span>
-          <button type="button" class="sa-btn" style="width:auto;margin:0 0 0 auto;padding:8px 16px;background:#15803d;font-size:13.5px;" onclick="updateRangeTargetCount()">구간 적용</button>
-        </div>
-
-        <!-- [대표님 제안 핵심] 마트 사장이 보고 결정하는 마지막 고객 날짜 검증 카드 -->
-        <div id="customerDateCheckCard" style="margin-top:12px;padding:14px;background:#f0fdf4;border:1.5px solid #22c55e;border-radius:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <b style="color:#15803d;font-size:14px;">🔍 발송 전 [마지막 <span id="dispEndNo">3,000</span>번째 고객] 날짜 검증 팩트체크</b>
-            <span style="font-size:12px;background:#dcfce7;color:#166534;font-weight:bold;padding:2px 8px;border-radius:4px;">사장님 최종 확인용</span>
-          </div>
-
-          <div style="margin-top:10px;background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div style="border-right:1px solid #e2e8f0;padding-right:8px;">
-              <div style="font-size:12px;color:#64748b;margin-bottom:3px;">1번째 고객 기준일</div>
-              <div style="font-size:14px;font-weight:800;color:#0284c7;">최근방문: <span id="firstVisitDate">2026-11-14 (오늘)</span></div>
-              <div style="font-size:12.5px;color:#475569;margin-top:2px;">최초등록: <span id="firstRegDate">2026-09-01</span></div>
-            </div>
-            <div style="padding-left:4px;">
-              <div style="font-size:12px;color:#dc2626;font-weight:bold;margin-bottom:3px;">👉 마지막 <span id="cardEndNo">3,000</span>번째 고객 기준일</div>
-              <div style="font-size:14px;font-weight:900;color:#dc2626;">최근방문: <span id="lastVisitDate">2026-11-05 (9일 전)</span></div>
-              <div style="font-size:12.5px;color:#475569;margin-top:2px;">최초등록: <span id="lastRegDate">2026-03-12</span></div>
-            </div>
-          </div>
-
-          <div style="margin-top:9px;font-size:13px;color:#166534;font-weight:bold;" id="rangeSummaryGuide">
-            💡 <b>사장님 발송 요약:</b> 1번~3,000번까지 발송 시 <b>[최근 9일 이내에 매장에 방문한 단골 3,000명]</b>에게 정확히 발송됩니다!
-          </div>
-        </div>
-
+        <span style="background:#dcfce7;color:#166534;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:800;">LMS·MMS 8.4원 차감</span>
       </div>
 
       <!-- [핵심 기능 1] 엑셀 파일 즉시 영구 삭제 파기 컨트롤 박스 -->
@@ -485,10 +397,10 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
     <!-- 발송 실행 및 잔액 부족 검증 버튼 -->
     <div class="sa-box" style="text-align:center;">
       <div style="font-size:14px;color:#475569;margin-bottom:8px;">
-        예상 발송 비용: <strong id="calcCostText" style="color:#b45309;font-size:17px;">15,000원</strong> (1,000명 × 15원)
+        예상 발송 비용: <strong id="calcCostText" style="color:#b45309;font-size:17px;">8,400원</strong> (1,000명 × 8.4원 · LMS·MMS 동일)
       </div>
       <button type="button" class="sa-btn" style="background:#15803d;padding:14px;font-size:16px;font-weight:900;" onclick="sendSaleAlert15()">
-        🚀 1,000명 고객에게 15원 세일 알림 즉시 발송
+        🚀 1,000명 고객에게 8.4원 세일 알림 즉시 발송 (LMS·MMS 동일)
       </button>
     </div>
   </div>
@@ -644,7 +556,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
       <!-- 1. 본사 세일 발송 선입금 공식 충전 계좌 안내 -->
       <div style="margin-top:16px;padding:16px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:10px;">
         <b style="color:#b45309;font-size:15px;display:flex;align-items:center;gap:6px;">
-          <span>🏛️ 본사 15원 세일 발송 선입금 충전 계좌</span>
+          <span>🏛️ 본사 8.4원 세일 발송 (LMS·MMS 동일) 선입금 충전 계좌</span>
         </b>
         <div style="margin-top:8px;font-size:13.5px;color:#78350f;line-height:1.6;">
           • <strong>은행 및 계좌:</strong> 농협은행 199-02-289684<br>
@@ -661,7 +573,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
           <span>📄 전자세금계산서 발행용 사업자등록증 등록</span>
         </b>
         <div class="sa-help" style="color:#475569;margin-top:4px;">
-          15원 문자 충전금(33만/55만/110만) 입금 시 본사에서 국세청 홈택스 전자세금계산서를 끊어드립니다.
+          8.4원 문자(LMS·MMS 동일) 충전금(33만/55만/110만) 입금 시 본사에서 국세청 홈택스 전자세금계산서를 끊어드립니다.
         </div>
         <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input id="storeTaxBizNo" placeholder="사업자등록번호 (000-00-00000)" style="margin:0;">
@@ -2423,62 +2335,34 @@ async function sendInquiry() {
 
 <script>
 // ==========================================
-// 15원 세일 알림 발송 & 충전 차감 & 엑셀 영구 삭제 로직
+// 8.4원 세일 알림 발송 (LMS·MMS 동일) & 충전 차감 & 엑셀 영구 삭제 로직
 // ==========================================
 var martCash = 10000; // 현재 보유 캐시 (선입금 잔액)
 var targetCount = 1000; // 현재 등록된 고객 인원수
 
 function openChargeGuide() {
-  alert('🏛️ [우리아파트 마트 플랫폼 선입금 충전 안내]\n\n• 입금 계좌: 농협은행 199-02-289684\n• 예금주: 송해석 / (주)뉴알에너지 대표이사\n\n[★ 충전 단위: 30만 / 50만 / 100만 원 (최소 30만 원 이상)]\n1. 30만 원 충전 (+VAT 3만 원 = 33만 원 입금) ➔ 20,000건 발송\n2. 50만 원 충전 (+VAT 5만 원 = 55만 원 입금) ➔ 33,333건 발송\n3. 100만 원 충전 (+VAT 10만 원 = 110만 원 입금) ➔ 66,666건 발송\n\n※ 입금 확인 즉시 (주)뉴알에너지 명의로 전자세금계산서가 100% 자동 발행됩니다.');
-}
-
-function getActiveStoreCode() {
-  var params = new URLSearchParams(location.search);
-  return params.get('store') || params.get('store_id') || localStorage.getItem('mart_store_id') || 'store01';
-}
-
-function updateAutoAttachUrlDisplay() {
-  var fileInput = document.getElementById('flyerImageFile');
-  var hasFile = fileInput && fileInput.files && fileInput.files.length > 0;
-  var storeCode = getActiveStoreCode();
-  var urlText = document.getElementById('autoAttachUrlText');
-  var urlBox = document.getElementById('autoAttachUrlBox');
-  if (!urlText || !urlBox) return;
-  if (hasFile) {
-    var flyerUrl = 'https://mart-platform.vercel.app/store.html?store=' + encodeURIComponent(storeCode);
-    urlBox.innerHTML = '🔗 발송 시 하단 자동 첨부 URL (📸 전단지 사진 + 마트 플랫폼 통합 연결):<br><span id="autoAttachUrlText" style="color:#15803d;text-decoration:underline;word-break:break-all;">' + flyerUrl + '</span>';
-  } else {
-    var platformUrl = 'https://mart-platform.vercel.app/mart-store.html?store=' + encodeURIComponent(storeCode);
-    urlBox.innerHTML = '🔗 발송 시 하단 자동 첨부 URL (전단지 사진 미선택 → 🛒 마트 플랫폼 직통 URL 자동 발송):<br><span id="autoAttachUrlText" style="color:#1d4ed8;text-decoration:underline;word-break:break-all;">' + platformUrl + '</span>';
-  }
+  alert('🏛️ [우리아파트 마트 플랫폼 선입금 충전 안내]\n\n• 입금 계좌: 농협은행 199-02-289684\n• 예금주: 송해석 / (주)뉴알에너지 대표이사\n• 발송 단가: LMS·MMS 모두 건당 8.4원\n\n[★ 충전 단위: 30만 / 50만 / 100만 원 (최소 30만 원 이상)]\n1. 30만 원 충전 (+VAT 3만 원 = 33만 원 입금) ➔ 약 35,714건 발송\n2. 50만 원 충전 (+VAT 5만 원 = 55만 원 입금) ➔ 약 59,523건 발송\n3. 100만 원 충전 (+VAT 10만 원 = 110만 원 입금) ➔ 약 119,047건 발송\n\n※ 입금 확인 즉시 (주)뉴알에너지 명의로 전자세금계산서가 100% 자동 발행됩니다.');
 }
 
 function previewFlyerImage(input) {
-  var preview = document.getElementById('flyerPreviewImg');
   if (input.files && input.files[0]) {
     var reader = new FileReader();
     reader.onload = function(e) {
-      preview.src = e.target.result;
-      preview.style.display = 'block';
+      var img = document.getElementById('flyerPreviewImg');
+      img.src = e.target.result;
+      img.style.display = 'block';
     };
     reader.readAsDataURL(input.files[0]);
-  } else {
-    preview.src = '';
-    preview.style.display = 'none';
   }
-  updateAutoAttachUrlDisplay();
 }
 
 function handleCustomerExcel(input) {
   if (input.files && input.files[0]) {
     var file = input.files[0];
     document.getElementById('excelFileNameText').textContent = file.name + ' (010 정상 번호 필터링 완료)';
-    totalDbCount = 10000;
-    targetCount = 1000;
-    if (document.getElementById('rangeEnd')) document.getElementById('rangeEnd').max = totalDbCount;
-    updateRangeTargetCount();
+    targetCount = 1000; // 샘플 또는 파일 크기 기반
     document.getElementById('excelCountText').textContent = '📊 등록된 발송 대상: ' + targetCount.toLocaleString() + ' 명';
-    var cost = targetCount * 15;
+    var cost = Math.round(targetCount * 8.4);
     document.getElementById('calcCostText').textContent = cost.toLocaleString() + '원';
     alert('✅ [' + file.name + '] 엑셀 파일이 정상 등록되었습니다.\n총 1,000명의 010 단골 고객이 발송 대상으로 추출되었습니다.');
   }
@@ -2498,82 +2382,27 @@ function deleteCustomerExcelDb() {
 }
 
 // [핵심 기능 2] 15원 발송 실행 및 잔액 부족 검증 (1,000명 발송 시 잔액 부족 알림)
-
-var totalDbCount = 10000; // 전체 엑셀 등록 인원 (기본 1만명 지원)
-var targetCount = 1000;    // 실제 발송 대상 인원 (기본 2001~3000번 구간 1,000명)
-var currentRangeStart = 2001;
-var currentRangeEnd = 3000;
-
-function toggleSendRange(type) {
-  var rangeBox = document.getElementById('rangeInputBox');
-  if (type === 'all') {
-    if (rangeBox) rangeBox.style.opacity = '0.5';
-    targetCount = totalDbCount;
-    updateCostDisplay('전체 ' + targetCount.toLocaleString() + '명 전원 발송');
-  } else {
-    if (rangeBox) rangeBox.style.opacity = '1';
-    updateRangeTargetCount();
-  }
-}
-
-
-function changeDbSortOrder(orderType) {
-  var labelText = '최근 방문일자 순';
-  if (orderType === 'old_visit') labelText = '이탈 고객 순 (방문 오래된 순)';
-  else if (orderType === 'register_date') labelText = '고객 등록일자 순';
-  else if (orderType === 'excel_origin') labelText = '엑셀 원본 순';
-
-  updateRangeTargetCount();
-  alert('🔄 [순번 정렬 완료]\n\n고객 명단이 [' + labelText + ']으로 즉시 재정렬되었습니다!\n이제 원하는 순번 구간(예: 1번~1,000번 또는 2,001번~3,000번)을 지정해 발송하시면 됩니다.');
-}
-
-function updateRangeTargetCount() {
-  var s = parseInt(document.getElementById('rangeStart')?.value || '1', 10);
-  var e = parseInt(document.getElementById('rangeEnd')?.value || '1000', 10);
-  if (isNaN(s) || s < 1) s = 1;
-  if (isNaN(e) || e < s) e = s;
-  if (e > totalDbCount && totalDbCount > 0) e = totalDbCount;
-
-  currentRangeStart = s;
-  currentRangeEnd = e;
-  targetCount = (e - s) + 1;
-
-  updateCostDisplay('순번 [' + s.toLocaleString() + '번 ~ ' + e.toLocaleString() + '번] 선택: 총 ' + targetCount.toLocaleString() + '명');
-}
-
-function updateCostDisplay(subText) {
-  var cost = targetCount * 15;
-  var costEl = document.getElementById('calcCostText');
-  if (costEl) {
-    costEl.innerHTML = cost.toLocaleString() + '원 <small style="font-size:12px;color:#64748b;font-weight:normal;">(' + targetCount.toLocaleString() + '명 × 15원)</small>';
-  }
-  var sendBtn = document.querySelector('button[onclick="sendSaleAlert15()"]');
-  if (sendBtn) {
-    sendBtn.innerHTML = '🚀 ' + targetCount.toLocaleString() + '명 고객에게 15원 세일 알림 즉시 발송 (' + (subText || '') + ')';
-  }
-}
-
 function sendSaleAlert15() {
   if (targetCount === 0) {
     alert('발송 대상 고객 엑셀 DB가 없습니다. 먼저 엑셀 파일을 등록해 주세요.');
     return;
   }
 
-  var cost = targetCount * 15; // 1,000명 × 15원 = 15,000원
+  var cost = Math.round(targetCount * 8.4); // 1,000명 × 8.4원 = 8,400원
 
   // 잔액 부족 검증 로직
   if (martCash < cost) {
     var shortage = cost - martCash;
-    alert('⚠️ [보유 캐시 잔액 부족 안내]\n\n• 발송 대상: ' + targetCount.toLocaleString() + ' 명\n• 필요 금액: ' + cost.toLocaleString() + ' 원 (1명당 15원)\n• 현재 잔액: ' + martCash.toLocaleString() + ' 원\n• 부족한 금액: ' + shortage.toLocaleString() + ' 원\n\n[충전 안내]\n최소 충전 단위는 [30만 원 이상(30만 / 50만 / 100만 원, VAT 별도)] 단위입니다.\n상단의 [+ 캐시 충전하기] 버튼을 눌러 계좌 입금 후 발송해 주세요!');
+    alert('⚠️ [보유 캐시 잔액 부족 안내]\n\n• 발송 대상: ' + targetCount.toLocaleString() + ' 명\n• 필요 금액: ' + cost.toLocaleString() + ' 원 (LMS·MMS 모두 1명당 8.4원)\n• 현재 잔액: ' + martCash.toLocaleString() + ' 원\n• 부족한 금액: ' + shortage.toLocaleString() + ' 원\n\n[충전 안내]\n최소 충전 단위는 [30만 원 이상(30만 / 50만 / 100만 원, VAT 별도)] 단위입니다.\n상단의 [+ 캐시 충전하기] 버튼을 눌러 계좌 입금 후 발송해 주세요!');
     openChargeGuide();
     return;
   }
 
-  if (!confirm('📢 [15원 세일 알림 발송 확인]\n\n• 발송 대상: ' + targetCount.toLocaleString() + ' 명\n• 차감 금액: ' + cost.toLocaleString() + ' 원\n• 발송 후 잔액: ' + (martCash - cost).toLocaleString() + ' 원\n\n지금 즉시 발송하시겠습니까?')) return;
+  if (!confirm('📢 [8.4원 세일 알림 발송 확인 (LMS·MMS 동일)]\n\n• 발송 대상: ' + targetCount.toLocaleString() + ' 명\n• 차감 금액: ' + cost.toLocaleString() + ' 원\n• 발송 후 잔액: ' + (martCash - cost).toLocaleString() + ' 원\n\n지금 즉시 발송하시겠습니까?')) return;
 
   martCash -= cost;
   document.getElementById('currentCashDisplay').textContent = martCash.toLocaleString() + '원';
-  alert('🎉 [발송 완료]\n\n총 ' + targetCount.toLocaleString() + '명의 단골 고객에게 15원 세일 알림이 성공적으로 발송되었습니다!\n차감 금액: ' + cost.toLocaleString() + '원 (잔여 캐시: ' + martCash.toLocaleString() + '원)');
+  alert('🎉 [발송 완료]\n\n총 ' + targetCount.toLocaleString() + '명의 단골 고객에게 8.4원(LMS·MMS 동일) 세일 알림이 성공적으로 발송되었습니다!\n차감 금액: ' + cost.toLocaleString() + '원 (잔여 캐시: ' + martCash.toLocaleString() + '원)');
 }
 
 // [핵심 기능 3] 자동차 QR 카드 주문 로직
