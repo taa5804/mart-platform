@@ -770,7 +770,7 @@ h1{margin:0 0 12px;font-size:28px;line-height:1.35;color:#0f172a;letter-spacing:
 
     <a href="/">우리아파트 홈</a> <span>›</span>
 
-    <a href="/mart-landing">마트 플랫폼</a> <span>›</span>
+    <a href="/">마트 플랫폼</a> <span>›</span>
 
     <a href="${esc(dongHubUrl)}">${esc(locationText)} 마트</a>
 
@@ -910,7 +910,7 @@ h1{margin:0 0 12px;font-size:28px;line-height:1.35;color:#0f172a;letter-spacing:
 
       <a class="cta" href="/" style="background:#16a34a;color:#ffffff;font-weight:700;">🏠 우리아파트 마트 메인 바로가기 (LMS·MMS 8.4원 계산기) ▶</a>
 
-      <a class="cta secondary" href="/price">🥦 오늘의 장보기 60대 생필품 시세표</a>
+      <a class="cta secondary" href="/">🥦 오늘의 장보기 60대 생필품 시세표</a>
 
     </div>
 
@@ -958,7 +958,7 @@ h1{margin:0 0 12px;font-size:28px;line-height:1.35;color:#0f172a;letter-spacing:
 
       <a class="cross-pill" href="${esc(brokerHubUrl)}">🤝 ${esc(dbPlace)} 등록 공인중개사 찾기</a>
 
-      <a class="cross-pill" href="/price">📈 오늘의 장보기 물가 시세</a>
+      <a class="cross-pill" href="/">📈 오늘의 장보기 물가 시세</a>
 
       <a class="cross-pill" href="/">🧮 마트 문자비용 절감 계산기</a>
 
