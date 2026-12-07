@@ -66,7 +66,7 @@ function getKstDateInfo(nowDate) {
 
 async function fetchLiveKamisPrices() {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9000);
+  const timer = setTimeout(() => controller.abort(), 3500);
   try {
     const resp = await fetch(KAMIS_URL, {
       method: "GET",
@@ -171,6 +171,20 @@ module.exports = async function handler(req, res) {
     MEMORY_CACHE = { fetchedAt: nowMs, payload };
     return res.status(200).json(payload);
   } catch (err) {
+    // 해외 Vercel 리전에서 kamis.or.kr 접속 지연/차단 시 국내(icn1) wooriapt.app 실시간 KAMIS 릴레이 사용
+    try {
+      const relayResp = await fetch("https://www.wooriapt.app/api/daily-price", {
+        method: "GET",
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; WooriaptMartRelay/1.0)" }
+      });
+      if (relayResp.ok) {
+        const relayData = await relayResp.json();
+        if (relayData && relayData.ok && relayData.live && Array.isArray(relayData.items) && relayData.items.length > 0) {
+          MEMORY_CACHE = { fetchedAt: nowMs, payload: relayData };
+          return res.status(200).json(relayData);
+        }
+      }
+    } catch (_) {}
     if (MEMORY_CACHE.payload) {
       return res.status(200).json(MEMORY_CACHE.payload);
     }
