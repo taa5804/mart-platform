@@ -658,7 +658,7 @@ async function handleMartPage(req, res) {
 
 <meta property="og:url" content="${esc(canonical)}">
 
-<meta property="og:image" content="${BASE_URL}/og-image.png">
+<meta property="og:image" content="https://wooriapt.ai.kr/og-thumbnail.png">
 
 <meta name="twitter:card" content="summary_large_image">
 
