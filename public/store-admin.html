@@ -591,14 +591,14 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
             <!-- 2. 행사 알림 문구 -->
     <div class="sa-box" style="border:2px solid #16a34a;background:#f8fafc;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <b style="color:#1f7a3a;font-size:16px;">2. 마트로 RCS 세일 알림 문구 입력 (최대 100자 엄수 · LMS·MMS 모두 8.4원)</b>
-        <span id="flyerCharCount" style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">0 / 100자</span>
+        <b style="color:#1f7a3a;font-size:16px;">2. 세일 알림 문자 문구 입력 (LMS·MMS 글자수 제한 없음 · 모두 8.4원)</b>
+        <span id="flyerCharCount" style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">0자 입력</span>
       </div>
       <div class="sa-help" style="color:#15803d;font-weight:700;margin-top:6px;">
-        ✨ <b>[RCS 100자 최저가 요금 규격 적용]</b> 전단지 상세 링크는 하단 <b>[오늘 세일 전단지 보기] 버튼</b>으로 자동 탑재되므로 본문에는 URL을 적지 마세요! 오늘의 <b>핵심 파격 세일 3~4가지 품목만 100자 이내</b>로 깔끔하게 적어주시면 단골 전달력이 극대화됩니다.
+        ✨ <b>[LMS·MMS 모두 건당 8.4원 · 글자수 제한 없음]</b> 오늘의 파격 세일 품목과 행사 안내 문구를 자유롭게 작성해 주세요! 전단지 상세 링크는 하단에 자동으로 첨부됩니다.
       </div>
       <div style="margin-top:8px;">
-        <textarea id="flyerTextMsg" maxlength="100" rows="8" style="width:100%;min-height:180px;height:180px;font-size:15px;line-height:1.65;padding:12px;border:1.5px solid #86efac;border-radius:10px;background:#fff;resize:vertical;box-sizing:border-box;" oninput="updateRcsCharCount(this)" placeholder="예: [파머스마트 주간 파격세일]
+        <textarea id="flyerTextMsg" rows="8" style="width:100%;min-height:180px;height:180px;font-size:15px;line-height:1.65;padding:12px;border:1.5px solid #86efac;border-radius:10px;background:#fff;resize:vertical;box-sizing:border-box;" oninput="updateRcsCharCount(this)" placeholder="예: [파머스마트 주간 파격세일]
 ■ 삼겹살(100g) : 1,980원
 ■ 판란(30구/대란) : 4,980원
 ■ 감귤(3kg/박스) : 9,900원
@@ -634,7 +634,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
         </button>
         <button type="button" id="btnTestDirectSend" class="sa-btn" style="width:auto;margin:0;padding:12px 20px;background:#2563eb;font-size:14.5px;font-weight:800;color:#fff;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-shadow:0 3px 8px rgba(37,99,235,0.3);transition:all 0.2s;" onclick="sendDirectTestSms()">
           <span id="btnTestDirectIcon">📱</span>
-          <span id="btnTestDirectText">마트로 RCS 100자 전송</span>
+          <span id="btnTestDirectText">8.4원 세일 문자(LMS·MMS) 테스트 전송</span>
         </button>
       </div>
 
@@ -772,7 +772,7 @@ html, body { margin: 0; padding: 0; background: #f7f7f7; width: 100%; min-height
         발송 대상: <strong id="calcCostText" style="color:#15803d;font-size:17px;">1,250명 (초도 100건 무료 지원)</strong>
       </div>
       <button type="button" id="btnBulkSend15" class="sa-btn" style="background:#15803d;padding:14px;font-size:16px;font-weight:900;" onclick="sendSaleAlert15()">
-        🚀 선택 구간 마트로 RCS 100자 세일 알림 즉시 발송
+        🚀 선택 구간 8.4원 세일 문자(LMS·MMS) 즉시 발송
       </button>
       <div id="bulkSendProgressBox" style="display:none;margin-top:12px;padding:12px;border-radius:8px;font-size:13px;font-weight:700;text-align:left;line-height:1.6;"></div>
     </div>
@@ -5657,17 +5657,9 @@ function updateRcsCharCount(el) {
   var len = el.value.length;
   var badge = document.getElementById('flyerCharCount');
   if (!badge) return;
-  badge.textContent = len.toLocaleString() + ' / 100자';
-  if (len >= 95) {
-    badge.style.background = '#fee2e2';
-    badge.style.color = '#991b1b';
-  } else if (len >= 80) {
-    badge.style.background = '#fef3c7';
-    badge.style.color = '#92400e';
-  } else {
-    badge.style.background = '#dcfce7';
-    badge.style.color = '#166534';
-  }
+  badge.textContent = len.toLocaleString() + '자 입력 (LMS·MMS 8.4원)';
+  badge.style.background = '#dcfce7';
+  badge.style.color = '#166534';
 }
 
 function sendDirectTestSms() {
@@ -5686,16 +5678,11 @@ function sendDirectTestSms() {
     return;
   }
 
-  // 1. RCS 세일 문구 100자 이내 검증
+  // 1. 세일 문구 입력 확인 (LMS·MMS 글자수 제한 없음)
   var storeName = (document.getElementById('storeName')?.value || '').trim() || '제휴마트';
   var msgText = (document.getElementById('flyerTextMsg')?.value || '').trim();
   if (!msgText) {
     alert('위 2번에 세일 알림 문구를 입력해 주세요.');
-    document.getElementById('flyerTextMsg')?.focus();
-    return;
-  }
-  if (msgText.length > 100) {
-    alert('⚠️ RCS 100자 요금제 규격에 따라 세일 문구는 100자 이내로만 입력 가능합니다. (현재 ' + msgText.length + '자)');
     document.getElementById('flyerTextMsg')?.focus();
     return;
   }
@@ -5778,11 +5765,6 @@ async function sendSaleAlert15() {
   var msgText = (document.getElementById('flyerTextMsg')?.value || '').trim();
   if (!msgText) {
     alert('위 2번 [세일 알림 문구]를 먼저 입력해 주세요.');
-    document.getElementById('flyerTextMsg')?.focus();
-    return;
-  }
-  if (msgText.length > 100) {
-    alert('⚠️ RCS 100자 요금제 규격에 따라 세일 문구는 100자 이내로만 입력 가능합니다. (현재 ' + msgText.length + '자)');
     document.getElementById('flyerTextMsg')?.focus();
     return;
   }
