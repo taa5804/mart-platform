@@ -1317,6 +1317,47 @@ async function s74ShowNativePush(title, body, targetUrl) {
   font-size: 11px;
 }
 
+
+/* 마트 원형(아파트 주차증형) 자동차QR 샘플 쇼케이스 */
+#martQrSampleShowcase{display:none;max-width:460px;margin:14px auto 18px;padding:16px 14px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 6px 20px rgba(15,23,42,0.08)}
+.mqrs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mqrs-title{font-size:14px;font-weight:900;color:#0f172a}
+.mqrs-back{padding:5px 10px;border-radius:8px;background:#0f172a;color:#fff;font-size:11.5px;font-weight:800;border:0;cursor:pointer}
+.mqrs-theme-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.mqrs-theme-btn{padding:7px 8px;border-radius:9px;font-size:12px;font-weight:800;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
+.mqrs-theme-btn.active-green{background:#026430;color:#fff;border-color:#026430}
+.mqrs-theme-btn.active-silver{background:linear-gradient(135deg,#f1f5f9,#cbd5e1);color:#0f172a;border:2px solid #64748b}
+.mqrs-brands{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mqrs-chip{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
+.mqrs-chip.active{background:#026430;color:#fff;border-color:#026430}
+.mqrs-stage{padding:18px 10px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;justify-content:center;align-items:center}
+.mqr-circle{position:relative;width:248px;height:248px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 18px 13px;text-align:center;overflow:hidden;transition:all 0.22s ease}
+.mqr-circle.theme-green{
+  background:radial-gradient(circle at 30% 25%,#059669 0%,#026430 62%,#014722 100%);
+  color:#ffffff;
+  border:3px solid #d1fae5;
+  box-shadow:0 14px 28px rgba(2,100,48,0.28),inset 0 2px 4px rgba(255,255,255,0.4);
+}
+.mqr-circle.theme-silver{
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.06) 0px,rgba(255,255,255,0.06) 1px,rgba(0,0,0,0.025) 1px,rgba(0,0,0,0.025) 2px),
+    linear-gradient(135deg,#f8fafc 0%,#d1d5db 24%,#e5e7eb 45%,#9ca3af 62%,#f3f4f6 80%,#cbd5e1 100%);
+  color:#0f172a;
+  border:3px solid #ffffff;
+  box-shadow:0 14px 28px rgba(15,23,42,0.22),inset 0 2px 3px rgba(255,255,255,0.95);
+}
+.mqr-circle::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,0.34) 0%,rgba(255,255,255,0.06) 38%,rgba(255,255,255,0) 65%,rgba(255,255,255,0.14) 100%);pointer-events:none}
+.mqr-top{position:relative;z-index:1}
+.mqr-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:900;margin-bottom:3px}
+.theme-green .mqr-pill{background:#ffffff;color:#026430}
+.theme-silver .mqr-pill{background:#026430;color:#ffffff}
+.mqr-title{font-size:15.5px;font-weight:900;letter-spacing:-0.4px;line-height:1.15}
+.mqr-qrbox{position:relative;z-index:1;background:#ffffff;padding:7px;border-radius:12px;border:1px solid rgba(15,23,42,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.14)}
+.mqr-qrbox img{width:92px;height:92px;display:block}
+.mqr-bottom{position:relative;z-index:1}
+.mqr-sub{font-size:8.8px;font-weight:800;opacity:0.92;letter-spacing:-0.2px}
+.mqr-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8px;font-weight:800;letter-spacing:1px;opacity:0.75;margin-top:2px}
+.mqrs-cap{margin-top:9px;font-size:11px;color:#64748b;text-align:center}
 </style>
 
   
@@ -1370,6 +1411,33 @@ async function s74ShowNativePush(title, body, targetUrl) {
     <button class="tab-btn" data-section="order" onclick="s74Show('order',this);s74RenderCart()">주문하기</button>
   </div>
 
+  <div id="martQrSampleShowcase">
+  <div class="mqrs-head">
+    <div class="mqrs-title">⭕ 마트 일반형 원형 자동차QR 샘플</div>
+    <button type="button" class="mqrs-back" onclick="location.href='/'">← 마트 메인</button>
+  </div>
+  <div class="mqrs-theme-row">
+    <button type="button" id="mqrsGreenBtn" class="mqrs-theme-btn active-green" onclick="setMartQrTheme('green')">🟢 정품 그린 원형</button>
+    <button type="button" id="mqrsSilverBtn" class="mqrs-theme-btn" onclick="setMartQrTheme('silver')">🪙 메탈 실버 원형</button>
+  </div>
+  <div id="mqrsBrands" class="mqrs-brands"></div>
+  <div class="mqrs-stage">
+    <div id="mqrCircle" class="mqr-circle theme-green">
+      <div class="mqr-top">
+        <div id="mqrPill" class="mqr-pill">진로마트</div>
+        <div class="mqr-title">차량이동 요청QR</div>
+      </div>
+      <div class="mqr-qrbox">
+        <img id="mqrImg" src="" alt="마트 원형 QR 샘플">
+      </div>
+      <div class="mqr-bottom">
+        <div class="mqr-sub">차량이동 요청시 QR을 스캔해 주세요</div>
+        <div id="mqrNum" class="mqr-num">NO. MT-0001</div>
+      </div>
+    </div>
+  </div>
+  <div class="mqrs-cap">※ 아파트 주차증 형태의 원형 점착/정전기 스티커 예시입니다. (스마트폰 스캔 가능)</div>
+</div>
   <section id="s74-today" class="section active">
     <div id="s74TodayList" class="product-grid">
       <div class="s74-skeleton-card"><div class="s74-skeleton-img"></div><div class="s74-skeleton-line"></div><div class="s74-skeleton-line short"></div></div>
