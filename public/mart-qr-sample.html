@@ -22,8 +22,8 @@
     /* SVG 60mm 2중 원형 배면스티커 컨테이너 */
     .mqr-svg-wrap{position:relative;width:276px;height:276px;border-radius:50%;box-shadow:0 16px 34px rgba(0,0,0,0.55);overflow:hidden}
     .mqr-svg-wrap svg{width:100%;height:100%;display:block}
-    .mqr-qr-overlay{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);background:#ffffff;padding:5px;border-radius:8px;box-shadow:0 2px 8px rgba(15,23,42,0.12);border:1px solid rgba(15,23,42,0.08)}
-    .mqr-qr-overlay img{width:102px;height:102px;display:block}
+    .mqr-qr-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ffffff;padding:4px;border-radius:7px;box-shadow:0 2px 6px rgba(15,23,42,0.10);border:1px solid rgba(15,23,42,0.08)}
+    .mqr-qr-overlay img{width:88px;height:88px;display:block}
 
     .mqrs-cap{margin-top:9px;font-size:11.5px;color:#64748b;text-align:center}
     .exp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 12px;background:#f1f5f9;padding:5px;border-radius:11px}
@@ -54,37 +54,37 @@
       <div class="mqr-svg-wrap">
         <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- 상단 아치형 텍스트 경로 -->
-            <path id="topArcPath" d="M 40,150 A 110,110 0 0,1 260,150" />
-            <!-- 하단 아치형 텍스트 경로 -->
-            <path id="botArcPath" d="M 38,162 A 112,112 0 0,0 262,162" />
+            <!-- 상단 아치형 텍스트 경로 (반지름 133: 바깥 링 정중앙) -->
+            <path id="topArcPath" d="M 17,150 A 133,133 0 0,1 283,150" />
+            <!-- 하단 아치형 텍스트 경로 (반지름 135: 바깥 링 하단 정중앙) -->
+            <path id="botArcPath" d="M 15,150 A 135,135 0 0,0 285,150" />
             <clipPath id="innerClip">
-              <circle cx="150" cy="150" r="102" />
+              <circle cx="150" cy="150" r="118" />
             </clipPath>
           </defs>
           <!-- 외곽 원판 (브랜드 컬러) -->
           <circle id="svgOuterBg" cx="150" cy="150" r="149" fill="#026430" stroke="#ffffff" stroke-width="2" />
-          <!-- 2중 안쪽 흰색 바탕 원 -->
-          <circle cx="150" cy="150" r="102" fill="#ffffff" />
-          <!-- 안쪽 원 상단 반원 헤더 띠 (브랜드 컬러) -->
-          <rect id="svgInnerTopBand" x="45" y="45" width="210" height="44" fill="#026430" opacity="0.10" clip-path="url(#innerClip)" />
+          <!-- 2중 안쪽 흰색 바탕 원 (여유롭게 118로 확장) -->
+          <circle cx="150" cy="150" r="118" fill="#ffffff" />
+          <!-- 안쪽 원 상단 은은한 헤더 띠 -->
+          <rect id="svgInnerTopBand" x="30" y="30" width="240" height="50" fill="#026430" opacity="0.08" clip-path="url(#innerClip)" />
           <!-- 2중 테두리 링 -->
-          <circle cx="150" cy="150" r="102" fill="none" stroke="#ffffff" stroke-width="2.5" />
-          <circle id="svgInnerLine" cx="150" cy="150" r="98" fill="none" stroke="#026430" stroke-width="1.2" opacity="0.35" />
+          <circle cx="150" cy="150" r="118" fill="none" stroke="#ffffff" stroke-width="2" />
+          <circle id="svgInnerLine" cx="150" cy="150" r="114" fill="none" stroke="#026430" stroke-width="1.2" opacity="0.32" />
 
-          <!-- 상단 외곽 링을 따라 둥글게 휘어진 마트 상호 + 차량이동 요청QR -->
-          <text fill="#ffffff" font-size="16" font-weight="900" letter-spacing="0.5" font-family="Pretendard, sans-serif">
-            <textPath id="svgTopText" href="#topArcPath" startOffset="50%" text-anchor="middle">진로마트 · 차량이동 요청QR</textPath>
+          <!-- 상단 외곽 링을 따라 둥글게 휘어진 마트 상호 -->
+          <text fill="#ffffff" font-size="14.5" font-weight="900" letter-spacing="0.5" dominant-baseline="middle" font-family="Pretendard, sans-serif">
+            <textPath id="svgTopText" href="#topArcPath" startOffset="50%" text-anchor="middle">진로마트 · 안심주차스티커</textPath>
           </text>
 
-          <!-- 안쪽 원 상단 큰 문구 -->
-          <text id="svgMainTitle" x="150" y="76" text-anchor="middle" fill="#026430" font-size="17" font-weight="900" font-family="Pretendard, sans-serif">차량이동 요청QR</text>
+          <!-- 안쪽 원 상단 큰 문구 (절대 삐져나오지 않게 y=67) -->
+          <text id="svgMainTitle" x="150" y="67" text-anchor="middle" fill="#026430" font-size="16" font-weight="900" font-family="Pretendard, sans-serif">차량이동 요청QR</text>
 
-          <!-- 안쪽 원 하단 안내 문구 -->
-          <text x="150" y="232" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="800" font-family="Pretendard, sans-serif">차량이동 요청시 QR을 스캔해 주세요</text>
+          <!-- 안쪽 원 하단 안내 문구 (절대 삐져나오지 않게 y=224, font-size=9.5) -->
+          <text x="150" y="224" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="800" font-family="Pretendard, sans-serif">차량이동 요청시 QR을 스캔해 주세요</text>
 
           <!-- 하단 외곽 링을 따라 둥글게 휘어진 QR 번호 -->
-          <text fill="rgba(255,255,255,0.92)" font-size="11.5" font-weight="800" letter-spacing="1.4" font-family="monospace">
+          <text fill="rgba(255,255,255,0.95)" font-size="10.5" font-weight="800" letter-spacing="1.2" dominant-baseline="middle" font-family="monospace">
             <textPath id="svgBotNum" href="#botArcPath" startOffset="50%" text-anchor="middle">NO. MT-0001</textPath>
           </text>
         </svg>
