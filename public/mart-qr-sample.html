@@ -16,22 +16,16 @@
     .mqrs-brands{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
     .mqrs-chip{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
     .mqrs-chip.active{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(15,23,42,0.22)}
-    .mqrs-stage{position:relative;padding:26px 12px;border-radius:16px;background:radial-gradient(circle at 50% 25%,#334155 0%,#0f172a 75%);display:flex;justify-content:center;align-items:center;overflow:hidden;box-shadow:inset 0 2px 18px rgba(0,0,0,0.6)}
-    .mqrs-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0) 45%,rgba(255,255,255,0.05) 100%);pointer-events:none}
+    .mqrs-stage{position:relative;padding:24px 12px;border-radius:16px;background:linear-gradient(155deg,#2b3545 0%,#161d29 60%,#0f141d 100%);display:flex;justify-content:center;align-items:center;overflow:hidden;box-shadow:inset 0 2px 18px rgba(0,0,0,0.45)}
+    .mqrs-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0) 48%,rgba(255,255,255,0.04) 100%);pointer-events:none}
 
-    /* 2중 원형 배면스티커 (바깥 링 + 안쪽 원) */
-    .mqr-outer{position:relative;width:270px;height:270px;border-radius:50%;padding:25px;display:flex;align-items:center;justify-content:center;border:2.5px solid #e2e8f0;box-shadow:0 18px 38px rgba(0,0,0,0.65),0 0 0 3px rgba(255,255,255,0.15);transition:all 0.25s ease}
-    .mqr-outer-top{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:900;color:#ffffff;letter-spacing:0.6px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,0.45)}
-    .mqr-outer-bottom{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;font-weight:800;color:rgba(255,255,255,0.92);letter-spacing:1.1px;white-space:nowrap}
-    .mqr-inner{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f8fafc 70%,#e2e8f0 100%);border:2.5px solid rgba(255,255,255,0.92);box-shadow:inset 0 2px 8px rgba(15,23,42,0.12),0 0 0 2px rgba(250,204,21,0.55);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:17px 14px 13px;text-align:center;overflow:hidden}
-    .mqr-inner::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0) 55%);pointer-events:none}
-    .mqr-title{position:relative;z-index:1;font-size:15.5px;font-weight:900;color:#0f172a;letter-spacing:-0.5px;line-height:1.15;margin-top:2px}
-    .mqr-qrbox{position:relative;z-index:1;padding:3px;border-radius:8px;background:#ffffff}
-    .mqr-qrbox img{width:100px;height:100px;display:block}
-    .mqr-sub{position:relative;z-index:1;font-size:8.5px;font-weight:800;color:#475569;letter-spacing:-0.25px;margin-bottom:2px}
+    /* SVG 60mm 2중 원형 배면스티커 컨테이너 */
+    .mqr-svg-wrap{position:relative;width:276px;height:276px;border-radius:50%;box-shadow:0 16px 34px rgba(0,0,0,0.55);overflow:hidden}
+    .mqr-svg-wrap svg{width:100%;height:100%;display:block}
+    .mqr-qr-overlay{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);background:#ffffff;padding:5px;border-radius:8px;box-shadow:0 2px 8px rgba(15,23,42,0.12);border:1px solid rgba(15,23,42,0.08)}
+    .mqr-qr-overlay img{width:102px;height:102px;display:block}
+
     .mqrs-cap{margin-top:9px;font-size:11.5px;color:#64748b;text-align:center}
-
-    /* 등록 체험 & 차량이동 요청 체험 탭 */
     .exp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 12px;background:#f1f5f9;padding:5px;border-radius:11px}
     .exp-tab{padding:10px 6px;border-radius:8px;border:0;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:#475569}
     .exp-tab.active{background:#026430;color:#ffffff;box-shadow:0 2px 6px rgba(2,100,48,0.25)}
@@ -57,16 +51,46 @@
     <div class="mqrs-spec">지름 60mm 2중 원형 배면스티커 (차량번호 없음 · 휴대폰번호만 등록)</div>
     <div id="mqrsBrands" class="mqrs-brands"></div>
     <div class="mqrs-stage">
-      <div id="mqrOuter" class="mqr-outer">
-        <div id="mqrOuterTop" class="mqr-outer-top">진로마트</div>
-        <div class="mqr-inner">
-          <div id="mqrTitle" class="mqr-title">차량이동 요청QR</div>
-          <div class="mqr-qrbox">
-            <img id="mqrImg" src="" alt="마트 원형 QR 샘플">
-          </div>
-          <div class="mqr-sub">차량이동 요청시 QR을 스캔해 주세요</div>
+      <div class="mqr-svg-wrap">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- 상단 아치형 텍스트 경로 -->
+            <path id="topArcPath" d="M 40,150 A 110,110 0 0,1 260,150" />
+            <!-- 하단 아치형 텍스트 경로 -->
+            <path id="botArcPath" d="M 38,162 A 112,112 0 0,0 262,162" />
+            <clipPath id="innerClip">
+              <circle cx="150" cy="150" r="102" />
+            </clipPath>
+          </defs>
+          <!-- 외곽 원판 (브랜드 컬러) -->
+          <circle id="svgOuterBg" cx="150" cy="150" r="149" fill="#026430" stroke="#ffffff" stroke-width="2" />
+          <!-- 2중 안쪽 흰색 바탕 원 -->
+          <circle cx="150" cy="150" r="102" fill="#ffffff" />
+          <!-- 안쪽 원 상단 반원 헤더 띠 (브랜드 컬러) -->
+          <rect id="svgInnerTopBand" x="45" y="45" width="210" height="44" fill="#026430" opacity="0.10" clip-path="url(#innerClip)" />
+          <!-- 2중 테두리 링 -->
+          <circle cx="150" cy="150" r="102" fill="none" stroke="#ffffff" stroke-width="2.5" />
+          <circle id="svgInnerLine" cx="150" cy="150" r="98" fill="none" stroke="#026430" stroke-width="1.2" opacity="0.35" />
+
+          <!-- 상단 외곽 링을 따라 둥글게 휘어진 마트 상호 + 차량이동 요청QR -->
+          <text fill="#ffffff" font-size="16" font-weight="900" letter-spacing="0.5" font-family="Pretendard, sans-serif">
+            <textPath id="svgTopText" href="#topArcPath" startOffset="50%" text-anchor="middle">진로마트 · 차량이동 요청QR</textPath>
+          </text>
+
+          <!-- 안쪽 원 상단 큰 문구 -->
+          <text id="svgMainTitle" x="150" y="76" text-anchor="middle" fill="#026430" font-size="17" font-weight="900" font-family="Pretendard, sans-serif">차량이동 요청QR</text>
+
+          <!-- 안쪽 원 하단 안내 문구 -->
+          <text x="150" y="232" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="800" font-family="Pretendard, sans-serif">차량이동 요청시 QR을 스캔해 주세요</text>
+
+          <!-- 하단 외곽 링을 따라 둥글게 휘어진 QR 번호 -->
+          <text fill="rgba(255,255,255,0.92)" font-size="11.5" font-weight="800" letter-spacing="1.4" font-family="monospace">
+            <textPath id="svgBotNum" href="#botArcPath" startOffset="50%" text-anchor="middle">NO. MT-0001</textPath>
+          </text>
+        </svg>
+        <div class="mqr-qr-overlay">
+          <img id="mqrImg" src="" alt="마트 원형 QR 샘플">
         </div>
-        <div id="mqrOuterBottom" class="mqr-outer-bottom">NO. MT-0001</div>
       </div>
     </div>
     <div class="mqrs-cap">※ 차량 앞유리 안쪽에 붙이는 60mm 2중 원형 배면스티커 예시입니다.</div>
@@ -117,16 +141,16 @@
   <script>
   (function(){
     const MART_QRS = [
-      { name: "진로마트", color: "#026430", ring: "linear-gradient(145deg, #059669 0%, #026430 60%, #013d1d 100%)", code: "MT-0001" },
-      { name: "에너젠마트", color: "#0F766E", ring: "linear-gradient(145deg, #14B8A6 0%, #0F766E 60%, #0f3f3c 100%)", code: "MT-0002" },
-      { name: "하나로마트", color: "#15803D", ring: "linear-gradient(145deg, #22C55E 0%, #15803D 60%, #14532D 100%)", code: "MT-0003" },
-      { name: "이마트", color: "#D97706", ring: "linear-gradient(145deg, #F59E0B 0%, #B45309 60%, #78350F 100%)", code: "MT-0004" },
-      { name: "홈플러스", color: "#DC2626", ring: "linear-gradient(145deg, #EF4444 0%, #B91C1C 60%, #7F1D1D 100%)", code: "MT-0005" },
-      { name: "롯데마트", color: "#B91C1C", ring: "linear-gradient(145deg, #E11D48 0%, #9F1239 60%, #881337 100%)", code: "MT-0006" },
-      { name: "GS더프레시", color: "#0284C7", ring: "linear-gradient(145deg, #0EA5E9 0%, #0369A1 60%, #0C4A6E 100%)", code: "MT-0007" },
-      { name: "노브랜드", color: "#1F2937", ring: "linear-gradient(145deg, #374151 0%, #111827 65%, #030712 100%)", code: "MT-0008" },
-      { name: "메가마트", color: "#EA580C", ring: "linear-gradient(145deg, #FB923C 0%, #C2410C 60%, #7C2D12 100%)", code: "MT-0009" },
-      { name: "탑마트", color: "#1D4ED8", ring: "linear-gradient(145deg, #3B82F6 0%, #1E40AF 60%, #1E3A8A 100%)", code: "MT-0010" }
+      { name: "진로마트", color: "#026430", code: "MT-0001" },
+      { name: "에너젠마트", color: "#0F766E", code: "MT-0002" },
+      { name: "하나로마트", color: "#15803D", code: "MT-0003" },
+      { name: "이마트", color: "#D97706", code: "MT-0004" },
+      { name: "홈플러스", color: "#DC2626", code: "MT-0005" },
+      { name: "롯데마트", color: "#B91C1C", code: "MT-0006" },
+      { name: "GS더프레시", color: "#0284C7", code: "MT-0007" },
+      { name: "노브랜드", color: "#1F2937", code: "MT-0008" },
+      { name: "메가마트", color: "#EA580C", code: "MT-0009" },
+      { name: "탑마트", color: "#1D4ED8", code: "MT-0010" }
     ];
     let mIdx = 0;
     function render() {
@@ -142,10 +166,12 @@
         btn.onclick = function() { mIdx = i; render(); };
         bEl.appendChild(btn);
       });
-      document.getElementById("mqrOuter").style.background = item.ring;
-      document.getElementById("mqrOuterTop").textContent = item.name;
-      document.getElementById("mqrTitle").style.color = item.color;
-      document.getElementById("mqrOuterBottom").textContent = "NO. " + item.code;
+      document.getElementById("svgOuterBg").setAttribute("fill", item.color);
+      document.getElementById("svgInnerTopBand").setAttribute("fill", item.color);
+      document.getElementById("svgInnerLine").setAttribute("stroke", item.color);
+      document.getElementById("svgMainTitle").setAttribute("fill", item.color);
+      document.getElementById("svgTopText").textContent = item.name + " · 안심주차스티커";
+      document.getElementById("svgBotNum").textContent = "NO. " + item.code;
       document.getElementById("mqrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=3&data=" + encodeURIComponent("https://wooriapt.ai.kr/74.html?qr=" + item.code);
     }
     render();
