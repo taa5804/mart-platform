@@ -3561,59 +3561,54 @@
 
     <section class="wmv-section" id="wmvFeeCalculator">
     <div class="wmv-inner">
-      <div class="wmv-fee-box" style="max-width: 680px; margin: 0 auto; background: #ffffff; border: 2px solid #0284c7; border-radius: 18px; padding: 28px 24px; box-shadow: 0 10px 25px rgba(2, 132, 199, 0.08);">
-        <div style="text-align: center; margin-bottom: 20px;">
-          <span style="display: inline-block; background: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 800; margin-bottom: 6px;">실시간 비용 비교 · 방법 1(웹푸시 10원) / 방법 2(카톡 전단 30원) · VAT 별도</span>
-          <h2 class="wmv-section-title" style="margin: 0 0 6px; font-size: 22px;">디지털 전단 발송비 절감 계산기</h2>
-          <div class="wmv-fee-desc" style="color: #64748b; font-size: 14px;">보유 고객 수와 월 발송 횟수를 입력하시면 <b>[방법 1] 웹푸시 건당 10원</b>과 <b>[방법 2] 카톡 전단 건당 30원</b>(광고효과 3배↑) 비용이 즉시 비교됩니다.</div>
+      <div class="wmv-fee-box" style="max-width: 680px; margin: 0 auto; background: #ffffff; border: 2px solid #0284c7; border-radius: 16px; padding: 20px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;">
+          <h2 class="wmv-section-title" style="margin: 0; font-size: 19px;">디지털 전단 발송비 절감 계산기</h2>
+          <span style="background: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800;">웹푸시 10원 · 카톡 30원 (VAT별도)</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
           <div class="wmv-fee-field">
-            <label for="wmvCalcCustomer" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #334155;">마트 단골 고객 수</label>
+            <label for="wmvCalcCustomer" style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px; color: #334155;">단골 고객 수</label>
             <div class="wmv-fee-input-wrap" style="position: relative;">
-              <input id="wmvCalcCustomer" type="number" value="2500" min="100" step="100" style="width: 100%; height: 46px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0 40px 0 14px; font-size: 16px; font-weight: 700; color: #0f172a; box-sizing: border-box;" oninput="updateMartSavings();">
-              <span style="position: absolute; right: 14px; top: 12px; color: #64748b; font-weight: 700;">명</span>
+              <input id="wmvCalcCustomer" type="number" value="2500" min="100" step="100" style="width: 100%; height: 40px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 34px 0 12px; font-size: 15px; font-weight: 700; color: #0f172a; box-sizing: border-box;" oninput="updateMartSavings();">
+              <span style="position: absolute; right: 12px; top: 9px; color: #64748b; font-weight: 700; font-size: 13px;">명</span>
             </div>
           </div>
           <div class="wmv-fee-field">
-            <label for="wmvCalcSends" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #334155;">한 달 발송 횟수</label>
+            <label for="wmvCalcSends" style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px; color: #334155;">월 발송 횟수</label>
             <div class="wmv-fee-input-wrap" style="position: relative;">
-              <input id="wmvCalcSends" type="number" value="4" min="1" max="15" step="1" style="width: 100%; height: 46px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0 40px 0 14px; font-size: 16px; font-weight: 700; color: #0f172a; box-sizing: border-box;" oninput="updateMartSavings();">
-              <span style="position: absolute; right: 14px; top: 12px; color: #64748b; font-weight: 700;">회</span>
+              <input id="wmvCalcSends" type="number" value="4" min="1" max="15" step="1" style="width: 100%; height: 40px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 34px 0 12px; font-size: 15px; font-weight: 700; color: #0f172a; box-sizing: border-box;" oninput="updateMartSavings();">
+              <span style="position: absolute; right: 12px; top: 9px; color: #64748b; font-weight: 700; font-size: 13px;">회</span>
             </div>
           </div>
         </div>
 
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 18px;">
-          <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b; margin-bottom: 8px;">
-            <span>월 총 발송 건수</span>
-            <strong id="wmvTotalSends" style="color: #0f172a;">10,000건</strong>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 14px;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 10px;">
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 4px;">
+              <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">기존 문자(60원)</div>
+              <strong id="wmvOldCost" style="font-size: 14px; color: #64748b; text-decoration: line-through;">600,000원</strong>
+            </div>
+            <div style="background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 8px; padding: 8px 4px;">
+              <div style="font-size: 11.5px; color: #0284c7; font-weight: 700; margin-bottom: 2px;">웹푸시(10원)</div>
+              <strong id="wmvNewCost" style="font-size: 15px; color: #0284c7; font-weight: 900;">100,000원</strong>
+            </div>
+            <div style="background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 4px;">
+              <div style="font-size: 11.5px; color: #b45309; font-weight: 700; margin-bottom: 2px;">카톡 전단(30원)</div>
+              <strong id="wmvKakaoCost" style="font-size: 14px; color: #b45309; font-weight: 800;">300,000원</strong>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b; margin-bottom: 8px;">
-            <span>기존 그림문자(MMS 60원) / 종이전단(60~100원)</span>
-            <strong id="wmvOldCost" style="color: #64748b; text-decoration: line-through;">600,000원</strong>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #0284c7; font-weight: 700; margin-bottom: 6px;">
-            <span>[방법 1] 웹푸시 + 수신함 + 앱설치 (건당 10원)</span>
-            <strong id="wmvNewCost" style="font-size: 18px; color: #0284c7;">100,000원</strong>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 14px; color: #b45309; font-weight: 700; margin-bottom: 12px;">
-            <span>[방법 2] 카톡 친구추가 + 카톡 전단 오픈 (건당 30원 · 광고효과 3배↑)</span>
-            <strong id="wmvKakaoCost" style="font-size: 16px; color: #b45309;">300,000원</strong>
-          </div>
-          <div style="background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 14px; text-align: center;">
-            <div style="font-size: 13px; color: #047857; font-weight: 700; margin-bottom: 2px;">방법 1 선택 시 매달 절약되는 전단·문자비 (기존 60원 대비)</div>
-            <div id="wmvSavedAmount" style="font-size: 24px; font-weight: 900; color: #059669;">매월 500,000원 절감!</div>
-            <div id="wmvYearlySaved" style="font-size: 13px; color: #065f46; margin-top: 3px; font-weight: 700;">(1년이면 6,000,000원 순이익 증가 · 방법 2 카톡 전단도 50% 절감!)</div>
+          <div style="background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;">
+            <span style="font-size: 12.5px; color: #047857; font-weight: 700;">월 <strong id="wmvTotalSends">10,000건</strong> 기준</span>
+            <span id="wmvSavedAmount" style="font-size: 18px; font-weight: 900; color: #059669;">매월 500,000원 절감!</span>
+            <span id="wmvYearlySaved" style="display:none;"></span>
           </div>
         </div>
 
-        <div style="text-align: center;">
-          <button type="button" onclick="location.href='https://wooriapt.ai.kr/signup.html'" style="width: 100%; height: 50px; background: #0284c7; color: #ffffff; border: 0; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: background 0.2s;">
-            무료 가맹점 신청 및 제휴 계약 체결하기 〉
-          </button>
-        </div>
+        <button type="button" onclick="location.href='https://wooriapt.ai.kr/signup.html'" style="width: 100%; height: 44px; background: #0284c7; color: #ffffff; border: 0; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer;">
+          무료 가맹점 신청 및 제휴 계약 체결하기 〉
+        </button>
       </div>
     </div>
     <script>
