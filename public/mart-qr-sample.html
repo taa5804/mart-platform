@@ -8,32 +8,44 @@
   <style>
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f1f5f9;color:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px 14px;-webkit-font-smoothing:antialiased}
-    .wrap{width:100%;max-width:500px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:18px;padding:18px 16px;box-shadow:0 12px 32px rgba(15,23,42,0.08)}
+    .wrap{width:100%;max-width:480px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:18px;padding:18px 16px;box-shadow:0 12px 32px rgba(15,23,42,0.08)}
     .mqrs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-    .mqrs-title{font-size:16px;font-weight:900;color:#0f172a}
+    .mqrs-title{font-size:15.5px;font-weight:900;color:#0f172a}
     .mqrs-back{padding:7px 12px;border-radius:9px;background:#0f172a;color:#fff;font-size:12px;font-weight:800;border:0;cursor:pointer}
     .mqrs-spec{font-size:12px;color:#026430;background:#ecfdf5;border:1px solid #bbf7d0;padding:7px 10px;border-radius:9px;font-weight:800;margin-bottom:12px;text-align:center}
     .mqrs-brands{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
     .mqrs-chip{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
     .mqrs-chip.active{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(15,23,42,0.22)}
-    .mqrs-stage{position:relative;padding:26px 12px;border-radius:16px;background:linear-gradient(155deg,#1e293b 0%,#0f172a 55%,#1f2937 100%);display:flex;justify-content:center;align-items:center;overflow:hidden;box-shadow:inset 0 2px 16px rgba(0,0,0,0.55)}
-    .mqrs-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0) 45%,rgba(255,255,255,0.06) 100%);pointer-events:none}
-    .mqr-circle{position:relative;width:258px;height:258px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:17px 18px 13px;text-align:center;overflow:hidden;border:4px solid #ffffff;box-shadow:0 16px 32px rgba(0,0,0,0.6),0 0 0 2px rgba(255,255,255,0.25);transition:all 0.22s ease}
-    .mqr-circle::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.7);pointer-events:none;z-index:2}
-    .mqr-circle::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,0.26) 0%,rgba(255,255,255,0.04) 40%,rgba(255,255,255,0) 70%);pointer-events:none;z-index:2}
-    .mqr-top{position:relative;z-index:3;margin-top:2px}
-    .mqr-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#ffffff;font-size:10.5px;font-weight:900;margin-bottom:3px;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
-    .mqr-title{font-size:16px;font-weight:900;color:#ffffff;letter-spacing:-0.4px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,0.35)}
-    .mqr-qrbox{position:relative;z-index:3;background:#ffffff;padding:7px;border-radius:12px;border:1px solid rgba(15,23,42,0.12);box-shadow:0 4px 12px rgba(0,0,0,0.25)}
-    .mqr-qrbox img{width:94px;height:94px;display:block}
-    .mqr-bottom{position:relative;z-index:3}
-    .mqr-sub{font-size:8.8px;font-weight:800;color:#ffffff;letter-spacing:-0.2px;text-shadow:0 1px 2px rgba(0,0,0,0.35)}
-    .mqr-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;font-weight:800;color:rgba(255,255,255,0.88);letter-spacing:1px;margin-top:2px}
-    .mqrs-cap{margin-top:10px;font-size:11.5px;color:#64748b;text-align:center}
-    .mqrs-guide{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:left}
-    .mqrs-gbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px;font-size:12px;color:#334155;line-height:1.55}
-    .mqrs-gbox b{display:block;font-size:12.5px;color:#0f172a;margin-bottom:4px}
-    @media(max-width:440px){.mqrs-guide{grid-template-columns:1fr}}
+    .mqrs-stage{position:relative;padding:26px 12px;border-radius:16px;background:radial-gradient(circle at 50% 25%,#334155 0%,#0f172a 75%);display:flex;justify-content:center;align-items:center;overflow:hidden;box-shadow:inset 0 2px 18px rgba(0,0,0,0.6)}
+    .mqrs-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0) 45%,rgba(255,255,255,0.05) 100%);pointer-events:none}
+
+    /* 2중 원형 배면스티커 (바깥 링 + 안쪽 원) */
+    .mqr-outer{position:relative;width:270px;height:270px;border-radius:50%;padding:25px;display:flex;align-items:center;justify-content:center;border:2.5px solid #e2e8f0;box-shadow:0 18px 38px rgba(0,0,0,0.65),0 0 0 3px rgba(255,255,255,0.15);transition:all 0.25s ease}
+    .mqr-outer-top{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:900;color:#ffffff;letter-spacing:0.6px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,0.45)}
+    .mqr-outer-bottom{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;font-weight:800;color:rgba(255,255,255,0.92);letter-spacing:1.1px;white-space:nowrap}
+    .mqr-inner{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f8fafc 70%,#e2e8f0 100%);border:2.5px solid rgba(255,255,255,0.92);box-shadow:inset 0 2px 8px rgba(15,23,42,0.12),0 0 0 2px rgba(250,204,21,0.55);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:17px 14px 13px;text-align:center;overflow:hidden}
+    .mqr-inner::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0) 55%);pointer-events:none}
+    .mqr-title{position:relative;z-index:1;font-size:15.5px;font-weight:900;color:#0f172a;letter-spacing:-0.5px;line-height:1.15;margin-top:2px}
+    .mqr-qrbox{position:relative;z-index:1;padding:3px;border-radius:8px;background:#ffffff}
+    .mqr-qrbox img{width:100px;height:100px;display:block}
+    .mqr-sub{position:relative;z-index:1;font-size:8.5px;font-weight:800;color:#475569;letter-spacing:-0.25px;margin-bottom:2px}
+    .mqrs-cap{margin-top:9px;font-size:11.5px;color:#64748b;text-align:center}
+
+    /* 등록 체험 & 차량이동 요청 체험 탭 */
+    .exp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 12px;background:#f1f5f9;padding:5px;border-radius:11px}
+    .exp-tab{padding:10px 6px;border-radius:8px;border:0;font-size:13px;font-weight:800;cursor:pointer;background:transparent;color:#475569}
+    .exp-tab.active{background:#026430;color:#ffffff;box-shadow:0 2px 6px rgba(2,100,48,0.25)}
+    .exp-panel{display:none;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:16px 14px;text-align:center}
+    .exp-panel.active{display:block}
+    .exp-panel h3{margin:0 0 6px;font-size:18px;font-weight:900;color:#0f172a}
+    .exp-panel p{margin:0 0 14px;font-size:13px;color:#64748b;line-height:1.55}
+    .exp-input{width:100%;height:48px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 14px;font-size:16px;font-weight:700;text-align:center;margin-bottom:10px;background:#fff}
+    .exp-btn{width:100%;min-height:48px;border:0;border-radius:10px;background:#026430;color:#fff;font-size:15.5px;font-weight:800;cursor:pointer}
+    .exp-btn-sub{width:100%;min-height:46px;border:0;border-radius:10px;background:#cbd5e1;color:#64748b;font-size:15px;font-weight:800;margin-top:8px;cursor:not-allowed}
+    .exp-msg{margin-top:10px;font-size:13px;font-weight:800;color:#026430;display:none}
+    .exp-guide{margin-top:14px;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:12px;font-size:12px;color:#334155;line-height:1.6}
+    .exp-guide-title{font-size:13px;font-weight:900;color:#0f172a;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+    .exp-badge{font-size:10.5px;background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:999px;font-weight:800}
   </style>
 </head>
 <body>
@@ -42,52 +54,79 @@
       <div class="mqrs-title">⭕ 마트 원형 자동차QR 샘플 (60mm)</div>
       <button type="button" class="mqrs-back" onclick="location.href='/'">← 마트 메인</button>
     </div>
-    <div class="mqrs-spec">지름 60mm 원형 배면스티커 (유리 안쪽 부착 · 올컬러 인쇄 · 상호 맞춤)</div>
+    <div class="mqrs-spec">지름 60mm 2중 원형 배면스티커 (차량번호 없음 · 휴대폰번호만 등록)</div>
     <div id="mqrsBrands" class="mqrs-brands"></div>
     <div class="mqrs-stage">
-      <div id="mqrCircle" class="mqr-circle">
-        <div class="mqr-top">
-          <div id="mqrPill" class="mqr-pill">진로마트</div>
-          <div class="mqr-title">차량이동 요청QR</div>
-        </div>
-        <div class="mqr-qrbox">
-          <img id="mqrImg" src="" alt="마트 원형 QR 샘플">
-        </div>
-        <div class="mqr-bottom">
+      <div id="mqrOuter" class="mqr-outer">
+        <div id="mqrOuterTop" class="mqr-outer-top">진로마트</div>
+        <div class="mqr-inner">
+          <div id="mqrTitle" class="mqr-title">차량이동 요청QR</div>
+          <div class="mqr-qrbox">
+            <img id="mqrImg" src="" alt="마트 원형 QR 샘플">
+          </div>
           <div class="mqr-sub">차량이동 요청시 QR을 스캔해 주세요</div>
-          <div id="mqrNum" class="mqr-num">NO. MT-0001</div>
         </div>
+        <div id="mqrOuterBottom" class="mqr-outer-bottom">NO. MT-0001</div>
       </div>
     </div>
-    <div class="mqrs-cap">※ 차량 앞유리 안쪽에 붙이는 60mm 원형 배면스티커(주차증 형태) 예시입니다.</div>
-    <div class="mqrs-guide">
-      <div class="mqrs-gbox">
-        <b>📋 차주 등록 방법 (최초 1회)</b>
-        1. 폰 카메라로 원형 QR 스캔<br>
-        2. 차량번호 · 휴대폰번호 입력 후 [등록]<br>
-        3. 화면의 <b>[알림 허용]</b> 누르면 완료 (010 비노출)
+    <div class="mqrs-cap">※ 차량 앞유리 안쪽에 붙이는 60mm 2중 원형 배면스티커 예시입니다.</div>
+
+    <!-- 체험 전환 탭 -->
+    <div class="exp-tabs">
+      <button type="button" id="tabRegBtn" class="exp-tab active" onclick="switchExpTab('reg')">📋 전화번호 등록 체험</button>
+      <button type="button" id="tabCallBtn" class="exp-tab" onclick="switchExpTab('call')">📢 차량이동 요청 체험</button>
+    </div>
+
+    <!-- 1. 전화번호 입력 (등록) 창 + 설명 -->
+    <div id="panelReg" class="exp-panel active">
+      <h3>안심주차 QR 등록</h3>
+      <p>차량번호 입력 없이 <b>휴대폰번호(010)만 입력</b>하고<br>알림 허용을 누르면 즉시 등록됩니다.</p>
+      <input type="tel" id="demoPhoneInput" class="exp-input" placeholder="010-0000-0000 (휴대폰번호만 입력)" maxlength="13">
+      <button type="button" class="exp-btn" onclick="runDemoReg()">✅ 휴대폰번호 등록 &amp; 알림 허용 체험</button>
+      <div id="demoRegMsg" class="exp-msg">✅ 등록 완료! 이제 010 번호 노출 없이 차량이동 요청 및 마트 전단 알림을 받을 수 있습니다.</div>
+      <div class="exp-guide">
+        <div class="exp-guide-title">
+          <span>📋 마트 QR 차주 등록 방법</span>
+          <span class="exp-badge">차량번호 입력 없음</span>
+        </div>
+        <b>① 스마트폰 카메라로 원형 QR 스캔</b><br>
+        <b>② 본인 휴대폰번호(010)만 입력 후 [등록] 터치</b><br>
+        <b>③ 화면의 [알림 허용]을 누르면 즉시 완료!</b> (차량에 내 번호가 노출되지 않으며 마트 할인 전단 수신 가능)
       </div>
-      <div class="mqrs-gbox">
-        <b>🚗 차량이동 호출 사용 방법</b>
-        1. 주차 차량의 QR을 카메라로 스캔<br>
-        2. <b>[차량이동요청]</b> 터치 → 차주 폰 즉시 알림<br>
-        3. 3분 미응답 시 <b>[긴급통화]</b> 자동 활성화
+    </div>
+
+    <!-- 2. 차량이동 요청 창 + 설명 -->
+    <div id="panelCall" class="exp-panel">
+      <h3>차량이동 요청</h3>
+      <p>주차된 차량의 원형 QR을 스캔한 상대방이<br>차주에게 이동 요청을 전달하는 화면입니다.</p>
+      <button type="button" class="exp-btn" onclick="runDemoCall()">📢 차량이동요청</button>
+      <button type="button" class="exp-btn-sub" disabled>긴급통화 (3분 미응답 시 활성화)</button>
+      <div id="demoCallMsg" class="exp-msg">📢 차주 휴대폰 상단으로 차량이동 요청 알림이 즉시 발송되었습니다!</div>
+      <div class="exp-guide">
+        <div class="exp-guide-title">
+          <span>🚗 차량이동 호출 사용 방법</span>
+          <span class="exp-badge">010 번호 비노출</span>
+        </div>
+        <b>① [차량이동요청] 버튼 터치</b> — 차주 전화번호 노출 없이 휴대폰 상단으로 이동 요청 알림 즉시 발송<br>
+        <b>② 차주 즉시 확인 · 이동 응답</b> — 알림을 받은 차주가 바로 확인 후 차량 이동 진행<br>
+        <b>③ 3분 미응답 시 [긴급통화] 활성화</b> — 3분간 응답이 없을 때만 직접 통화 버튼 오픈
       </div>
     </div>
   </div>
+
   <script>
   (function(){
     const MART_QRS = [
-      { name: "진로마트", color: "#026430", bg: "radial-gradient(circle at 30% 25%, #059669 0%, #026430 65%, #014722 100%)", code: "MT-0001" },
-      { name: "에너젠마트", color: "#0F766E", bg: "radial-gradient(circle at 30% 25%, #14B8A6 0%, #0F766E 65%, #115E59 100%)", code: "MT-0002" },
-      { name: "하나로마트", color: "#15803D", bg: "radial-gradient(circle at 30% 25%, #22C55E 0%, #15803D 65%, #14532D 100%)", code: "MT-0003" },
-      { name: "이마트", color: "#D97706", bg: "radial-gradient(circle at 30% 25%, #F59E0B 0%, #D97706 65%, #92400E 100%)", code: "MT-0004" },
-      { name: "홈플러스", color: "#DC2626", bg: "radial-gradient(circle at 30% 25%, #EF4444 0%, #DC2626 65%, #991B1B 100%)", code: "MT-0005" },
-      { name: "롯데마트", color: "#B91C1C", bg: "radial-gradient(circle at 30% 25%, #E11D48 0%, #B91C1C 65%, #7F1D1D 100%)", code: "MT-0006" },
-      { name: "GS더프레시", color: "#0284C7", bg: "radial-gradient(circle at 30% 25%, #38BDF8 0%, #0284C7 65%, #075985 100%)", code: "MT-0007" },
-      { name: "노브랜드", color: "#374151", bg: "radial-gradient(circle at 30% 25%, #4B5563 0%, #1F2937 65%, #111827 100%)", code: "MT-0008" },
-      { name: "메가마트", color: "#EA580C", bg: "radial-gradient(circle at 30% 25%, #FB923C 0%, #EA580C 65%, #9A3412 100%)", code: "MT-0009" },
-      { name: "탑마트", color: "#1D4ED8", bg: "radial-gradient(circle at 30% 25%, #3B82F6 0%, #1D4ED8 65%, #1E3A8A 100%)", code: "MT-0010" }
+      { name: "진로마트", color: "#026430", ring: "linear-gradient(145deg, #059669 0%, #026430 60%, #013d1d 100%)", code: "MT-0001" },
+      { name: "에너젠마트", color: "#0F766E", ring: "linear-gradient(145deg, #14B8A6 0%, #0F766E 60%, #0f3f3c 100%)", code: "MT-0002" },
+      { name: "하나로마트", color: "#15803D", ring: "linear-gradient(145deg, #22C55E 0%, #15803D 60%, #14532D 100%)", code: "MT-0003" },
+      { name: "이마트", color: "#D97706", ring: "linear-gradient(145deg, #F59E0B 0%, #B45309 60%, #78350F 100%)", code: "MT-0004" },
+      { name: "홈플러스", color: "#DC2626", ring: "linear-gradient(145deg, #EF4444 0%, #B91C1C 60%, #7F1D1D 100%)", code: "MT-0005" },
+      { name: "롯데마트", color: "#B91C1C", ring: "linear-gradient(145deg, #E11D48 0%, #9F1239 60%, #881337 100%)", code: "MT-0006" },
+      { name: "GS더프레시", color: "#0284C7", ring: "linear-gradient(145deg, #0EA5E9 0%, #0369A1 60%, #0C4A6E 100%)", code: "MT-0007" },
+      { name: "노브랜드", color: "#1F2937", ring: "linear-gradient(145deg, #374151 0%, #111827 65%, #030712 100%)", code: "MT-0008" },
+      { name: "메가마트", color: "#EA580C", ring: "linear-gradient(145deg, #FB923C 0%, #C2410C 60%, #7C2D12 100%)", code: "MT-0009" },
+      { name: "탑마트", color: "#1D4ED8", ring: "linear-gradient(145deg, #3B82F6 0%, #1E40AF 60%, #1E3A8A 100%)", code: "MT-0010" }
     ];
     let mIdx = 0;
     function render() {
@@ -103,15 +142,33 @@
         btn.onclick = function() { mIdx = i; render(); };
         bEl.appendChild(btn);
       });
-      document.getElementById("mqrCircle").style.background = item.bg;
-      const pill = document.getElementById("mqrPill");
-      pill.textContent = item.name;
-      pill.style.color = item.color;
-      document.getElementById("mqrNum").textContent = "NO. " + item.code;
-      document.getElementById("mqrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent("https://wooriapt.ai.kr/74.html?qr=" + item.code);
+      document.getElementById("mqrOuter").style.background = item.ring;
+      document.getElementById("mqrOuterTop").textContent = item.name;
+      document.getElementById("mqrTitle").style.color = item.color;
+      document.getElementById("mqrOuterBottom").textContent = "NO. " + item.code;
+      document.getElementById("mqrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=3&data=" + encodeURIComponent("https://wooriapt.ai.kr/74.html?qr=" + item.code);
     }
     render();
   })();
+
+  function switchExpTab(tab) {
+    document.getElementById("tabRegBtn").classList.toggle("active", tab === "reg");
+    document.getElementById("tabCallBtn").classList.toggle("active", tab === "call");
+    document.getElementById("panelReg").classList.toggle("active", tab === "reg");
+    document.getElementById("panelCall").classList.toggle("active", tab === "call");
+  }
+  function runDemoReg() {
+    const val = (document.getElementById("demoPhoneInput").value || "").replace(/[^0-9]/g, "");
+    if (!/^01[0-9]{8,9}$/.test(val)) {
+      alert("체험하실 010 휴대폰번호를 입력해 주세요. (예: 010-1234-5678)");
+      document.getElementById("demoPhoneInput").focus();
+      return;
+    }
+    document.getElementById("demoRegMsg").style.display = "block";
+  }
+  function runDemoCall() {
+    document.getElementById("demoCallMsg").style.display = "block";
+  }
   </script>
 </body>
 </html>
