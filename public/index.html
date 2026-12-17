@@ -3562,12 +3562,21 @@
     <section class="wmv-section" id="wmvFeeCalculator">
     <div class="wmv-inner">
       <div class="wmv-fee-box" style="max-width: 680px; margin: 0 auto; background: #ffffff; border: 2px solid #0284c7; border-radius: 16px; padding: 20px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
           <h2 class="wmv-section-title" style="margin: 0; font-size: 19px;">디지털 전단 발송비 절감 계산기</h2>
-          <span style="background: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800;">웹푸시 10원 · 카톡 30원 (VAT별도)</span>
+          <span style="background: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800;">발송 방식 선택 계산 (VAT별도)</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+          <button type="button" id="wmvTabPush" onclick="selectMartCalcMethod('push')" style="padding: 10px 8px; border-radius: 10px; border: 2px solid #0284c7; background: #0284c7; color: #ffffff; font-weight: 800; font-size: 13.5px; cursor: pointer;">
+            방법 1 · 웹푸시 (건당 10원)
+          </button>
+          <button type="button" id="wmvTabKakao" onclick="selectMartCalcMethod('kakao')" style="padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 800; font-size: 13.5px; cursor: pointer;">
+            방법 2 · 카톡 친구추가 (건당 30원)
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
           <div class="wmv-fee-field">
             <label for="wmvCalcCustomer" style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px; color: #334155;">단골 고객 수</label>
             <div class="wmv-fee-input-wrap" style="position: relative;">
@@ -3585,18 +3594,14 @@
         </div>
 
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 14px;">
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 10px;">
-            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 4px;">
-              <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">기존 문자(60원)</div>
-              <strong id="wmvOldCost" style="font-size: 14px; color: #64748b; text-decoration: line-through;">600,000원</strong>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; margin-bottom: 10px;">
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 6px;">
+              <div style="font-size: 12px; color: #64748b; margin-bottom: 2px;">기존 그림문자 (60원)</div>
+              <strong id="wmvOldCost" style="font-size: 15px; color: #64748b; text-decoration: line-through;">600,000원</strong>
             </div>
-            <div style="background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 8px; padding: 8px 4px;">
-              <div style="font-size: 11.5px; color: #0284c7; font-weight: 700; margin-bottom: 2px;">웹푸시(10원)</div>
-              <strong id="wmvNewCost" style="font-size: 15px; color: #0284c7; font-weight: 900;">100,000원</strong>
-            </div>
-            <div style="background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 4px;">
-              <div style="font-size: 11.5px; color: #b45309; font-weight: 700; margin-bottom: 2px;">카톡 전단(30원)</div>
-              <strong id="wmvKakaoCost" style="font-size: 14px; color: #b45309; font-weight: 800;">300,000원</strong>
+            <div id="wmvSelectedBox" style="background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 8px; padding: 8px 6px;">
+              <div id="wmvSelectedLabel" style="font-size: 12px; color: #0284c7; font-weight: 800; margin-bottom: 2px;">선택: 웹푸시 (10원)</div>
+              <strong id="wmvNewCost" style="font-size: 16px; color: #0284c7; font-weight: 900;">100,000원</strong>
             </div>
           </div>
           <div style="background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;">
@@ -3612,23 +3617,42 @@
       </div>
     </div>
     <script>
+      var wmvCalcMode = 'push';
+      function selectMartCalcMethod(mode) {
+        wmvCalcMode = mode;
+        var tPush = document.getElementById('wmvTabPush');
+        var tKakao = document.getElementById('wmvTabKakao');
+        var sBox = document.getElementById('wmvSelectedBox');
+        var sLabel = document.getElementById('wmvSelectedLabel');
+        var sCost = document.getElementById('wmvNewCost');
+        if (mode === 'push') {
+          tPush.style.background = '#0284c7'; tPush.style.color = '#ffffff'; tPush.style.border = '2px solid #0284c7';
+          tKakao.style.background = '#f8fafc'; tKakao.style.color = '#475569'; tKakao.style.border = '1.5px solid #cbd5e1';
+          sBox.style.background = '#f0f9ff'; sBox.style.border = '1.5px solid #0284c7';
+          sLabel.style.color = '#0284c7'; sLabel.innerText = '선택: 웹푸시 (10원)';
+          sCost.style.color = '#0284c7';
+        } else {
+          tKakao.style.background = '#d97706'; tKakao.style.color = '#ffffff'; tKakao.style.border = '2px solid #d97706';
+          tPush.style.background = '#f8fafc'; tPush.style.color = '#475569'; tPush.style.border = '1.5px solid #cbd5e1';
+          sBox.style.background = '#fffbeb'; sBox.style.border = '1.5px solid #d97706';
+          sLabel.style.color = '#b45309'; sLabel.innerText = '선택: 카톡 친구추가 (30원)';
+          sCost.style.color = '#b45309';
+        }
+        updateMartSavings();
+      }
       function updateMartSavings() {
         var cust = parseInt(document.getElementById('wmvCalcCustomer').value) || 0;
         var sends = parseInt(document.getElementById('wmvCalcSends').value) || 0;
         var total = cust * sends;
         var oldCost = total * 60;
-        var newCost = total * 10;
-        var kakaoCost = total * 30;
+        var unit = (wmvCalcMode === 'kakao') ? 30 : 10;
+        var newCost = total * unit;
         var saved = oldCost - newCost;
-        var yearly = saved * 12;
 
         document.getElementById('wmvTotalSends').innerText = total.toLocaleString() + '건';
         document.getElementById('wmvOldCost').innerText = oldCost.toLocaleString() + '원';
         document.getElementById('wmvNewCost').innerText = newCost.toLocaleString() + '원';
-        var kEl = document.getElementById('wmvKakaoCost');
-        if (kEl) kEl.innerText = kakaoCost.toLocaleString() + '원';
         document.getElementById('wmvSavedAmount').innerText = '매월 ' + saved.toLocaleString() + '원 절감!';
-        document.getElementById('wmvYearlySaved').innerText = '(1년이면 ' + yearly.toLocaleString() + '원 순이익 증가 · 방법 2 카톡 전단도 50% 절감!)';
       }
     </script>
   </section>
