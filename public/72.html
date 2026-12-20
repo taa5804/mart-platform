@@ -18,6 +18,12 @@ button{width:100%;min-height:54px;border:0;border-radius:11px;background:#16a34a
 button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}.emergency{background:#dc2626}.status{margin-top:14px;font-weight:700;line-height:1.6}.error{color:#dc2626}.success{color:#15803d}.countdown{margin-top:14px;color:#1d4ed8;font-weight:800}
 .owner-link-box{margin-top:22px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:13px;color:#64748b}
 .owner-link-box a{color:#16a34a;font-weight:700;text-decoration:underline;margin-left:4px}
+.phone-box{display:flex;align-items:center;gap:8px;margin-top:14px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:11px;padding:6px 12px}
+.phone-prefix{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:.5px;user-select:none}
+.phone-input{flex:1;min-width:0;border:0;background:transparent;font-size:18px;font-weight:700;color:#0f172a;outline:none;padding:8px 0;letter-spacing:1px}
+.phone-hint{margin-top:6px;font-size:12px;color:#64748b}
+.warn-note{margin-top:10px;padding:8px 10px;border-radius:8px;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:700;line-height:1.5}
+.block-btn{background:#475569;margin-top:10px;font-size:15px}
 </style>
 
   <!-- Vercel Web Analytics -->
@@ -33,27 +39,38 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}.emergency{b
 <section id="ownerNotice" class="card">
   <div style="font-size:48px;margin-bottom:10px;">🚗</div>
   <h1 style="color:#0f172a;font-size:22px;margin-bottom:8px;">차량 이동 요청 도착</h1>
-  <p style="font-size:15px;color:#334155;line-height:1.7;margin-bottom:20px;">
+  <p id="ownerNoticeDesc" style="font-size:15px;color:#334155;line-height:1.7;margin-bottom:20px;">
     고객님의 주차 차량에<br>
     <strong style="color:#1e40af;">차량 이동 요청</strong>이 도착했습니다.<br>
     다른 차량의 출차를 위해<br>
     이동 주차를 부탁드립니다.
   </p>
+  <div id="ownerCallerInfo" style="display:none;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:#eff6ff;color:#1e3a8a;font-size:15px;font-weight:800;"></div>
   <button id="ownerAckBtn" type="button" style="background:#16a34a;padding:16px;font-size:17px;font-weight:900;">
     🏃 지금 차 빼러 갑니다 (확인 완료)
+  </button>
+  <button id="ownerBlockBtn" type="button" class="block-btn">
+    🚫 허위 · 장난 호출 차단하기
   </button>
   <div id="ownerAckStatus" class="status success" style="display:none;margin-top:14px;font-size:15px;">
     ✅ 호출자에게 차 빼러 이동 중임을 즉시 전달했습니다.
   </div>
+  <div id="ownerBlockStatus" class="status error" style="display:none;margin-top:10px;font-size:14px;"></div>
 </section>
 
 <!-- [호출자 전용 화면]: 차 앞유리 QR을 찍은 사람이 차주를 호출하는 화면 -->
 <section id="request" class="card">
 <h1>차량이동 요청</h1>
-<p>차주에게 차량이동 요청을 전달합니다.</p>
-<button id="moveBtn">차량이동요청</button>
+<p>본인 휴대폰 번호를 입력하시면<br>차주에게 이동 요청을 전달합니다.</p>
+<div class="phone-box">
+  <span class="phone-prefix">010 -</span>
+  <input id="callerPhoneTail" class="phone-input" type="tel" inputmode="numeric" maxlength="9" placeholder="뒤 8자리 입력" autocomplete="tel-national">
+</div>
+<div class="phone-hint">010을 제외한 뒤 8자리를 입력하면 요청 버튼이 켜집니다.</div>
+<div class="warn-note">※ 허위·장난 호출 시 접속 기록이 저장되며 이용이 차단됩니다.</div>
+<button id="moveBtn" disabled>차량이동요청</button>
 <div id="countdown" class="countdown"></div>
-<button id="emergencyBtn" class="emergency" disabled>긴급통화</button>
+<button id="emergencyBtn" class="emergency" disabled>긴급통화 (3회 요청 후 활성화)</button>
 <div id="status" class="status"></div>
 
 <div class="owner-link-box">
@@ -90,14 +107,65 @@ const request=document.getElementById("request");
 const errorCard=document.getElementById("error");
 const ownerAckBtn=document.getElementById("ownerAckBtn");
 const ownerAckStatus=document.getElementById("ownerAckStatus");
+const ownerBlockBtn=document.getElementById("ownerBlockBtn");
+const ownerBlockStatus=document.getElementById("ownerBlockStatus");
+const ownerCallerInfo=document.getElementById("ownerCallerInfo");
 
+const callerPhoneTail=document.getElementById("callerPhoneTail");
 const moveBtn=document.getElementById("moveBtn");
 const emergencyBtn=document.getElementById("emergencyBtn");
 const countdown=document.getElementById("countdown");
 const status=document.getElementById("status");
 const errorText=document.getElementById("errorText");
 const reregisterLink=document.getElementById("reregisterLink");
+const COOLDOWN_MS=3*60*1000;
 let timer=null;
+let lastState={request_count:0,emergency_enabled:false,next_allowed_at:null,blocked:false};
+
+function getCallerDigits(){
+  return callerPhoneTail ? String(callerPhoneTail.value||"").replace(/[^0-9]/g,"").slice(0,8) : "";
+}
+
+function getCallerPhone(){
+  const d=getCallerDigits();
+  return d.length===8 ? "010"+d : "";
+}
+
+function formatTail(d){
+  if(d.length<=4) return d;
+  return d.slice(0,4)+"-"+d.slice(4,8);
+}
+
+function syncMoveBtn(){
+  const count=Number(lastState.request_count||0);
+  const target=lastState.next_allowed_at ? new Date(lastState.next_allowed_at).getTime() : 0;
+  const inCooldown=target>Date.now();
+  if(lastState.blocked===true){
+    moveBtn.disabled=true;
+    moveBtn.textContent="요청이 차단되었습니다";
+    return;
+  }
+  if(count>=3){
+    moveBtn.disabled=true;
+    moveBtn.textContent="차량이동요청 3회 완료";
+    return;
+  }
+  if(inCooldown){
+    moveBtn.disabled=true;
+    moveBtn.textContent="차량이동요청 대기 중";
+    return;
+  }
+  moveBtn.textContent="차량이동요청 ("+(count+1)+"/3회)";
+  moveBtn.disabled=getCallerDigits().length!==8;
+}
+
+if(callerPhoneTail){
+  callerPhoneTail.addEventListener("input",()=>{
+    const d=getCallerDigits();
+    callerPhoneTail.value=formatTail(d);
+    syncMoveBtn();
+  });
+}
 
 function show(el){
   [loading, ownerNotice, request, errorCard].forEach(x=>{ if(x) x.classList.remove("active"); });
@@ -145,18 +213,24 @@ function routeRegistration(){
 }
 
 function applyState(d){
-  const count=Number(d.request_count||0);
-  emergencyBtn.disabled=d.emergency_enabled!==true;
-  if(d.next_allowed_at){
-    const target=new Date(d.next_allowed_at).getTime();
-    if(target>Date.now()){
-      startCountdown(target);
-      return;
-    }
+  lastState={
+    request_count:Number(d.request_count||0),
+    emergency_enabled:d.emergency_enabled===true,
+    next_allowed_at:d.next_allowed_at||null,
+    blocked:d.blocked===true
+  };
+  const count=lastState.request_count;
+  const target=lastState.next_allowed_at?new Date(lastState.next_allowed_at).getTime():0;
+  const inCooldown=target>Date.now();
+  const canEmergency=!lastState.blocked && !inCooldown && (lastState.emergency_enabled===true || count>=3);
+  emergencyBtn.disabled=!canEmergency;
+  emergencyBtn.textContent=canEmergency?"긴급통화 (차주와 직접 통화)":"긴급통화 (3분 간격 3회 후 활성화)";
+  if(inCooldown){
+    startCountdown(target);
+  } else {
+    countdown.textContent="";
   }
-  countdown.textContent="";
-  moveBtn.disabled=count>=3;
-  moveBtn.textContent=count>=3?"차량이동요청 3회 완료":"차량이동요청";
+  syncMoveBtn();
 }
 
 function startCountdown(target){
@@ -167,6 +241,8 @@ function startCountdown(target){
       clearInterval(timer);
       timer=null;
       countdown.textContent="";
+      if(lastState) lastState.next_allowed_at=null;
+      syncMoveBtn();
       refresh();
       return;
     }
@@ -198,9 +274,48 @@ if(ownerAckBtn){
   };
 }
 
+// [차주 허위·장난 호출 차단 버튼 클릭 시]
+if(ownerBlockBtn){
+  ownerBlockBtn.onclick=async function(){
+    const callerParam=String(params.get("caller")||"").trim();
+    const callerSessParam=String(params.get("caller_session_id")||"").trim();
+    ownerBlockBtn.disabled=true;
+    ownerBlockBtn.textContent="차단 처리 중...";
+    try{
+      if(qr){
+        await api({
+          action:"block",
+          qr_code:qr,
+          caller_phone:callerParam,
+          caller_session_id:callerSessParam
+        });
+      }
+      if(ownerAckBtn) ownerAckBtn.disabled=true;
+      ownerBlockBtn.style.background="#dc2626";
+      ownerBlockBtn.textContent="🚫 허위 호출 차단 완료";
+      if(ownerBlockStatus){
+        ownerBlockStatus.style.display="block";
+        ownerBlockStatus.textContent="해당 호출자의 추가 요청을 차단했습니다.";
+      }
+    }catch(e){
+      ownerBlockBtn.disabled=false;
+      ownerBlockBtn.textContent="🚫 허위 · 장난 호출 차단하기";
+      if(ownerBlockStatus){
+        ownerBlockStatus.style.display="block";
+        ownerBlockStatus.textContent="⚠️ 차단 처리 중 오류가 발생했습니다: "+(e.message||"");
+      }
+    }
+  };
+}
+
 async function start(){
   // 1. 차주가 푸시 알림을 터치해서 들어온 경우 -> 즉시 [차량 이동 요청 도착] 화면 표시!
   if(view === "owner"){
+    const callerParam=String(params.get("caller")||"").trim();
+    if(callerParam && ownerCallerInfo){
+      ownerCallerInfo.style.display="block";
+      ownerCallerInfo.textContent="호출자 번호: "+callerParam;
+    }
     show(ownerNotice);
     return;
   }
@@ -212,12 +327,21 @@ async function start(){
     return;
   }
 
+  if(localStorage.getItem("wooriapt_blocked_"+qr)==="1"){
+    lastState.blocked=true;
+    syncMoveBtn();
+    status.textContent="차주에 의해 호출이 차단된 기기입니다.";
+    status.className="status error";
+    show(request);
+    return;
+  }
+
   if(reregisterLink) reregisterLink.href = getRegUrl();
 
   try{
     const d=await api({action:"status",qr_code:qr,caller_session_id:callerSession()});
+    applyState(d);
     if(d.registered===true){
-      applyState(d);
       show(request);
       return;
     }
@@ -228,16 +352,42 @@ async function start(){
 }
 
 moveBtn.onclick=async()=>{
+  const callerPhone=getCallerPhone();
+  if(!callerPhone){
+    status.textContent="010을 제외한 뒤 8자리 번호를 모두 입력해 주세요.";
+    status.className="status error";
+    if(callerPhoneTail) callerPhoneTail.focus();
+    return;
+  }
   moveBtn.disabled=true;
+  emergencyBtn.disabled=true;
   status.textContent="차량이동요청을 처리하고 있습니다.";
   status.className="status";
   try{
-    const d=await api({action:"request",qr_code:qr,caller_session_id:callerSession()});
-    status.textContent=d.message||"차량이동요청이 접수되었습니다.";
+    const d=await api({
+      action:"request",
+      qr_code:qr,
+      caller_session_id:callerSession(),
+      caller_phone:callerPhone
+    });
+    status.textContent=d.message||"차량이동요청이 접수되었습니다. (3분 후 재요청 가능)";
     status.className="status success";
-    applyState(d);
+    const nextCount=Number(d.request_count||(Number(lastState.request_count||0)+1));
+    const serverNext=d.next_allowed_at?new Date(d.next_allowed_at).getTime():0;
+    const min3Min=Date.now()+COOLDOWN_MS;
+    const finalNext=new Date(Math.max(serverNext,min3Min)).toISOString();
+    applyState({
+      request_count:nextCount,
+      emergency_enabled:d.emergency_enabled===true,
+      next_allowed_at:finalNext,
+      blocked:d.blocked===true
+    });
   }catch(e){
     let emsg=e.message||"차량이동요청 처리 중 오류가 발생했습니다.";
+    if(/block|차단/i.test(emsg)){
+      localStorage.setItem("wooriapt_blocked_"+qr,"1");
+      lastState.blocked=true;
+    }
     if(/token|device|unregistered|fcm|valid/i.test(emsg)){
       emsg="차주 알림 전송이 지연되고 있습니다. 즉시 아래 [긴급통화] 버튼으로 직접 통화하실 수 있습니다.";
       emergencyBtn.disabled=false;
@@ -245,14 +395,20 @@ moveBtn.onclick=async()=>{
     status.textContent=emsg;
     status.className="status error";
     if(e.data)applyState(e.data);
-    else moveBtn.disabled=false;
+    else syncMoveBtn();
   }
 };
 
 emergencyBtn.onclick=async()=>{
+  const callerPhone=getCallerPhone();
   emergencyBtn.disabled=true;
   try{
-    const d=await api({action:"emergency",qr_code:qr,caller_session_id:callerSession()});
+    const d=await api({
+      action:"emergency",
+      qr_code:qr,
+      caller_session_id:callerSession(),
+      caller_phone:callerPhone
+    });
     const pNum = d.owner_phone || d.phone; if(pNum) location.href="tel:"+String(pNum).replace(/[^0-9]/g,"");
     else status.textContent=d.message||"긴급통화가 활성화되었습니다.";
   }catch(e){
