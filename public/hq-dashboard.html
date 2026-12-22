@@ -308,7 +308,7 @@ function esc(v){
 
 async function api(action,data){
  if(action==="list_stores"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?order=created_at.desc",{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?order=created_at.desc",{
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
     "Authorization":"Bearer sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K"
@@ -339,7 +339,7 @@ async function api(action,data){
   return {ok:true, stores:mapped};
  }
  if(action==="create_store"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members",{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members",{
    method:"POST",
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
@@ -363,7 +363,7 @@ async function api(action,data){
  if(action==="activate_store"){
   var storeId = data.store_id || ("M" + String(data.raw_id || data.id).padStart(6, "0"));
   var targetId = data.raw_id || data.id;
-  var patchUrl = targetId ? "https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?id=eq." + encodeURIComponent(targetId) : "https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?mart_code=eq." + encodeURIComponent(storeId);
+  var patchUrl = targetId ? "https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?id=eq." + encodeURIComponent(targetId) : "https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?mart_code=eq." + encodeURIComponent(storeId);
   var r=await fetch(patchUrl,{
    method:"PATCH",
    headers:{
@@ -400,7 +400,7 @@ async function api(action,data){
   return {ok:true, message:"사용 승인 완료! 개통 문자와 클로옵스 음성 알림이 전송되었습니다."};
  }
  if(action==="update_store"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?mart_code=eq."+encodeURIComponent(data.store_id),{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?mart_code=eq."+encodeURIComponent(data.store_id),{
    method:"PATCH",
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
@@ -481,9 +481,9 @@ function selectStore(s){
 
  $("#wgStoreId").readOnly=true;
  var docLinks = "";
- if(s.business_file) docLinks += ' <a href="https://wpshlmijsscmlasqtapa.supabase.co/storage/v1/object/public/mart-signup-documents/' + s.business_file + '" target="_blank" style="color:#1d4ed8;margin-left:8px;font-size:13px;font-weight:700;">[📄 사업자등록증]</a>';
- if(s.db_file) docLinks += ' <a href="https://wpshlmijsscmlasqtapa.supabase.co/storage/v1/object/public/mart-signup-documents/' + s.db_file + '" target="_blank" style="color:#1d4ed8;margin-left:8px;font-size:13px;font-weight:700;">[📄 고객DB]</a>';
- if(s.sales_file) docLinks += ' <a href="https://wpshlmijsscmlasqtapa.supabase.co/storage/v1/object/public/mart-signup-documents/' + s.sales_file + '" target="_blank" style="color:#1d4ed8;margin-left:8px;font-size:13px;font-weight:700;">[📄 매출자료]</a>';
+ if(s.business_file) docLinks += ' <a href="https://dcysjuxyjqtvkihdsjvv.supabase.co/storage/v1/object/public/mart-signup-documents/' + s.business_file + '" target="_blank" style="color:#1d4ed8;margin-left:8px;font-size:13px;font-weight:700;">[📄 사업자등록증]</a>';
+ if(s.db_file) docLinks += ' <a href="https://dcysjuxyjqtvkihdsjvv.supabase.co/storage/v1/object/public/mart-signup-documents/' + s.db_file + '" target="_blank" style="color:#1d4ed8;margin-left:8px;font-size:13px;font-weight:700;">[📄 고객DB]</a>';
+ if(s.sales_file) docLinks += ' <a href="https://dcysjuxyjqtvkihdsjvv.supabase.co/storage/v1/object/public/mart-signup-documents/' + s.sales_file + '" target="_blank" style="color:#1d4ed8;margin-left:8px;font-size:13px;font-weight:700;">[📄 매출자료]</a>';
  $("#wgSelected").innerHTML = (esc(s.store_name)||"") + " (" + esc(s.store_id) + ")" + docLinks;
 }
 
@@ -681,7 +681,7 @@ function esc(v){var d=document.createElement("div");d.textContent=v||"";return d
 function msg(text,error){var e=$("#waMsg");e.textContent=text||"";e.style.color=error?"#dc2626":"#15803d";}
 async function api(action,data){
  if(action==="list_stores"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?order=created_at.desc",{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?order=created_at.desc",{
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
     "Authorization":"Bearer sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K"
@@ -709,7 +709,7 @@ async function api(action,data){
   return {ok:true, stores:mapped};
  }
  if(action==="activate_store"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?id=eq." + encodeURIComponent(data.raw_id || data.id || data.store_id),{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?id=eq." + encodeURIComponent(data.raw_id || data.id || data.store_id),{
    method:"PATCH",
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
@@ -868,7 +868,7 @@ if(!session()){
   var ROOT=document.getElementById("hqInquiryApp");
   if(!ROOT)return;
   var $=function(s){return ROOT.querySelector(s);};
-  var SB_URL="https://wpshlmijsscmlasqtapa.supabase.co";
+  var SB_URL="https://dcysjuxyjqtvkihdsjvv.supabase.co";
   var SB_KEY="sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K";
   var currentStoreId="M000002";
   var filterMode="ALL";
@@ -1342,7 +1342,7 @@ function money(v){
 
 async function api(action,data){
  if(action==="list"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?order=created_at.desc",{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?order=created_at.desc",{
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
     "Authorization":"Bearer sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K"
@@ -1369,7 +1369,7 @@ async function api(action,data){
   return {ok:true, rows:mapped};
  }
  if(action==="set_paid" || action==="save_payment"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?id=eq."+encodeURIComponent(data.raw_id || data.id),{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?id=eq."+encodeURIComponent(data.raw_id || data.id),{
    method:"PATCH",
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
@@ -1387,7 +1387,7 @@ async function api(action,data){
   return {ok:true, message:"결제완료 처리되었습니다."};
  }
  if(action==="set_exempt"){
-  var r=await fetch("https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?id=eq."+encodeURIComponent(data.raw_id || data.id),{
+  var r=await fetch("https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?id=eq."+encodeURIComponent(data.raw_id || data.id),{
    method:"PATCH",
    headers:{
     "apikey":"sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K",
@@ -2787,7 +2787,7 @@ if(!session()){
   (function(){
     "use strict";
 
-    const QR_SUPABASE_URL = "https://wpshlmijsscmlasqtapa.supabase.co";
+    const QR_SUPABASE_URL = "https://dcysjuxyjqtvkihdsjvv.supabase.co";
     const QR_SUPABASE_KEY = "sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K";
     let qrRows = [];
     let qrSelected = null;

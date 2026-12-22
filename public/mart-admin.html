@@ -671,7 +671,7 @@ const SUPABASE_KEY =
   'sb_publishable_RZBX7u1v8MLBCfEJT0-eRg_jPcIulG2';
 
 const SETTLEMENT_SYNC_URL =
-  'https://wpshlmijsscmlasqtapa.supabase.co/functions/v1/settlement-account-sync';
+  'https://dcysjuxyjqtvkihdsjvv.supabase.co/functions/v1/settlement-account-sync';
 
 const SETTLEMENT_PUBLIC_KEY =
   'sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K';
@@ -796,7 +796,7 @@ async function verifyMartCode() {
   // 2. 만약 DB에서 찾을 수 있다면 조회
   if (!mart) {
     try {
-      var res = await fetch('https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/mart_members?mart_code=eq.' + encodeURIComponent(code), {
+      var res = await fetch('https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/mart_members?mart_code=eq.' + encodeURIComponent(code), {
         headers: {
           'apikey': 'sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K',
           'Authorization': 'Bearer sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K'
@@ -2207,7 +2207,7 @@ async function loadSettlementAccount() {
   }
 }
 
-const INQUIRY_SB_URL = 'https://wpshlmijsscmlasqtapa.supabase.co';
+const INQUIRY_SB_URL = 'https://dcysjuxyjqtvkihdsjvv.supabase.co';
 const INQUIRY_SB_KEY = 'sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K';
 
 async function loadInquiries() {
@@ -2427,7 +2427,7 @@ async function submitQrCardOrder() {
   if (!confirm('📦 [자동차 안심주차 QR 카드 주문 확인]\n\n• 신청 매장: ' + store + '\n• 주문 수량: ' + qty.toLocaleString() + ' 장\n• 공급 대금: ' + cost + ' (장당 200원)\n• 배송지: ' + addr + '\n\n본사로 주문을 즉시 접수하시겠습니까?')) return;
 
   try {
-    const res = await fetch('https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/qr_orders', {
+    const res = await fetch('https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/qr_orders', {
       method: 'POST',
       headers: {
         'apikey': 'sb_publishable_3QLYewR-TXBd1mNfte6OJg_kre42L7K',
@@ -2500,7 +2500,7 @@ function saveStoreTaxInfo() {
 
   // Supabase stores 테이블 업데이트 시도 (동기화)
   try {
-    fetch('https://wpshlmijsscmlasqtapa.supabase.co/rest/v1/stores?code=eq.' + encodeURIComponent(code), {
+    fetch('https://dcysjuxyjqtvkihdsjvv.supabase.co/rest/v1/stores?code=eq.' + encodeURIComponent(code), {
       method: 'PATCH',
       headers: {
         'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indwc2hsbWlqc3NjbWxhc3F0YXBhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjkzODQ4OTksImV4cCI6MjA0NDk2MDg5OX0.eW_S1w_6oA5w4h5g2H0k9J7eQ0wX7m6L4h1rK0nZ9v8',
